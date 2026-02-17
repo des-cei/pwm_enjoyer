@@ -2,7 +2,37 @@
 
 This repository provides a simple VHDL template for students, offering a starting point for RTL simulation or Field-Programmable Gate Array (FPGA) implementation. Whether you are new to VHDL or looking for a quick setup, this template aims to streamline the process of creating and organizing VHDL projects with Git.
 
-## Getting Started
+## Select Debug or Implementation Design
+
+1. In a text editor, open:
+
+    ```C:\<pathToRepository>/scripts/create_project.tcl```
+
+2. In Line 11, set "true" for a debug version of the project or "false" for the final
+implementation design.
+
+    ```set debug true```
+
+3. In Line 13, set "true" for Run Simulation, Run Implementation and Generate Bitstrem automatically.
+
+    ```set gen_output_files true```
+
+    If true, bin/ and rpt/ folders will be created after project generation:
+
+    ```C:\<pathToRepository>/
+        bin/
+            <TopModuleName>.bin
+            <TopModuleName>.ltx     (if debug set 'true')
+            <TopModuleName>.xsa
+        rpt/
+            synth.log
+            impl.log
+            drc.rpt
+            timing_summary.rpt
+            utilization.rpt
+    ```
+
+## Generate Project
 
 To use this VHDL template, follow the instructions based on your operating system: Linux or Windows.
 

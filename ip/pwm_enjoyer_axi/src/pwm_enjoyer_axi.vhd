@@ -121,7 +121,7 @@ architecture arch_imp of pwm_enjoyer_axi is
 	--------------------------------------------------
 	signal slv_reset	: std_logic;
 
-	---- Number of Slave Registers 10
+	---- Number of Slave Registers 11
 	signal slv_reg0	:std_logic_vector(C_S_AXI_DATA_WIDTH-1 downto 0);
 	signal slv_reg1	:std_logic_vector(C_S_AXI_DATA_WIDTH-1 downto 0);
 	signal slv_reg2	:std_logic_vector(C_S_AXI_DATA_WIDTH-1 downto 0);
@@ -132,6 +132,7 @@ architecture arch_imp of pwm_enjoyer_axi is
 	signal slv_reg7	:std_logic_vector(C_S_AXI_DATA_WIDTH-1 downto 0);
 	signal slv_reg8	:std_logic_vector(C_S_AXI_DATA_WIDTH-1 downto 0);
 	signal slv_reg9	:std_logic_vector(C_S_AXI_DATA_WIDTH-1 downto 0);
+	signal slv_reg10	:std_logic_vector(C_S_AXI_DATA_WIDTH-1 downto 0);
 	signal byte_index	: integer;
 
 	signal mem_logic  : std_logic_vector(ADDR_LSB + OPT_MEM_ADDR_BITS downto ADDR_LSB);
@@ -145,6 +146,9 @@ architecture arch_imp of pwm_enjoyer_axi is
 	-- State machine variables
 	signal state_read : std_logic_vector(1 downto 0);
 	signal state_write: std_logic_vector(1 downto 0); 
+
+	-- Slave_reg reset logic
+	signal slv_reset_d1 : std_logic;
 
 	constant C_CEROS : std_logic_vector(C_S_AXI_DATA_WIDTH-1 downto 0) := (others => '0');
 
@@ -172,6 +176,7 @@ architecture arch_imp of pwm_enjoyer_axi is
     attribute MARK_DEBUG of slv_reg7	: signal is "true";
     attribute MARK_DEBUG of slv_reg8	: signal is "true";
     attribute MARK_DEBUG of slv_reg9	: signal is "true";
+    attribute MARK_DEBUG of slv_reg10	: signal is "true";
     attribute MARK_DEBUG of byte_index	: signal is "true";
     attribute MARK_DEBUG of state_read	: signal is "true";
     attribute MARK_DEBUG of state_write	: signal is "true";
@@ -260,7 +265,7 @@ begin
 	process (S_AXI_ACLK)
 	begin
 	  	if rising_edge(S_AXI_ACLK) then 
-			if S_AXI_ARESETN = '0' then
+			if (S_AXI_ARESETN = '0') or (slv_reset = G_RST_POL) or (slv_reset_d1 = G_RST_POL) then
 				slv_reg0 <= (others => '0');
 				slv_reg1 <= (others => '0');
 				slv_reg2 <= (others => '0');
@@ -271,6 +276,7 @@ begin
 				-- slv_reg7 <= (others => '0');	-- NOTE : Only Read Register 
 				-- slv_reg8 <= (others => '0');	-- NOTE : Only Read Register 
 				-- slv_reg9 <= (others => '0');	-- NOTE : Only Read Register 
+				slv_reg10 <= (others => '0');
 			else
 				if (S_AXI_WVALID = '1') then
 	          		case (mem_logic) is
@@ -354,6 +360,14 @@ begin
 						-- 			slv_reg9(byte_index*8+7 downto byte_index*8) <= S_AXI_WDATA(byte_index*8+7 downto byte_index*8);
 						-- 		end if;
 						-- 	end loop;
+						when b"1010" =>
+							for byte_index in 0 to (C_S_AXI_DATA_WIDTH/8-1) loop
+								if ( S_AXI_WSTRB(byte_index) = '1' ) then
+									-- Respective byte enables are asserted as per write strobes                   
+									-- slave registor 10
+									slv_reg10(byte_index*8+7 downto byte_index*8) <= S_AXI_WDATA(byte_index*8+7 downto byte_index*8);
+								end if;
+							end loop;
 						when others =>
 							slv_reg0 <= slv_reg0;
 							slv_reg1 <= slv_reg1;
@@ -365,12 +379,18 @@ begin
 							-- slv_reg7 <= slv_reg7;	-- NOTE : Only Read Register 
 							-- slv_reg8 <= slv_reg8;	-- NOTE : Only Read Register 
 							-- slv_reg9 <= slv_reg9;	-- NOTE : Only Read Register 
+							slv_reg10 <= slv_reg10;
 					end case;
 	     		end if;
 
 				-- Reset del WR_DATA_VALID para que solo dure 1 pulso
 				if (slv_reg3 /= C_CEROS) then
 					slv_reg3 <= (others => '0');
+				end if;
+
+				-- Reset del RESET para que solo dure 1 pulso
+				if (slv_reg10 /= C_CEROS) then
+					slv_reg10 <= (others => '0');
 				end if;
 
 	    	end if;
@@ -431,10 +451,21 @@ begin
 					slv_reg7 when (axi_araddr(ADDR_LSB+OPT_MEM_ADDR_BITS downto ADDR_LSB) = "0111" ) else 
 					slv_reg8 when (axi_araddr(ADDR_LSB+OPT_MEM_ADDR_BITS downto ADDR_LSB) = "1000" ) else 
 					slv_reg9 when (axi_araddr(ADDR_LSB+OPT_MEM_ADDR_BITS downto ADDR_LSB) = "1001" ) else 
+					slv_reg10 when (axi_araddr(ADDR_LSB+OPT_MEM_ADDR_BITS downto ADDR_LSB) = "1010" ) else 
 					(others => '0');
 
+	-- Edge detector 
+	P_EDGE : process (S_AXI_ACLK)
+	begin
+		if rising_edge(S_AXI_ACLK) then
+			slv_reset_d1 <= slv_reset;
+		end if;
+	end process P_EDGE;
+
 	-- IP reset
-	slv_reset <= S_AXI_ARESETN when (G_RST_POL = '0') else (not S_AXI_ARESETN);
+	slv_reset <=	'1' when (slv_reg10(0) = '1') else
+				 	S_AXI_ARESETN when (G_RST_POL = '0') else 
+					(not S_AXI_ARESETN);
 
 	-- IP Instance
 	pwm_enjoyer_i : entity work.pwm_enjoyer

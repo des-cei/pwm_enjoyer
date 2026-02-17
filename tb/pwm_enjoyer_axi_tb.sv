@@ -55,6 +55,7 @@ module pwm_enjoyer_axi_tb();
     parameter bit[31:0] addr_redundancias   = 32'h0000_001C;
     parameter bit[31:0] addr_errores        = 32'h0000_0020;
     parameter bit[31:0] addr_status         = 32'h0000_0024;
+    parameter bit[31:0] addr_reset          = 32'h0000_0028;
 
     // UUT
     pwm_enjoyer_axi_vip_bd_wrapper UUT (
@@ -747,10 +748,13 @@ module pwm_enjoyer_axi_tb();
         // Actualizar
         master_agent.AXI4LITE_WRITE_BURST(addr_control,          0, 32'h0000_0004, resp);
         #50us
+        // // Reset
+        // aresetn_i = 0;
+        // #(clk_period)
+        // aresetn_i = 1;
+        // #50us
         // Reset
-        aresetn_i = 0;
-        #(clk_period)
-        aresetn_i = 1;
+        master_agent.AXI4LITE_WRITE_BURST(addr_reset,           0, 32'h0000_0001, resp);
         #50us
         // PWM_0, 3 estados {10,20,15}, empezando a '1':
         master_agent.AXI4LITE_WRITE_BURST(addr_direcciones,      0, 32'h0000_0001, resp);

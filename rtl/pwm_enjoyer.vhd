@@ -81,6 +81,8 @@ architecture str of pwm_enjoyer is
     -- ILA
     -------------------------------------------------
     attribute MARK_DEBUG : string;
+    attribute MARK_DEBUG of CLK_I               : signal is "false";
+    attribute MARK_DEBUG of RST_I               : signal is "false";
     attribute MARK_DEBUG of s_pwm_top_inputs    : signal is "false";
     attribute MARK_DEBUG of s_pwm_top_outputs   : signal is "false";
 

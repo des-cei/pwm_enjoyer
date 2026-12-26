@@ -1,0 +1,104 @@
+INFO cocotb: Running command: ghdl -i --work=wr_check /mnt/c/Users/ajmsalgado/SynologyDrive/Universidad/TFM/pwm_enjoyer/versiones/v8 - postverano/pwm_pkg.vhd /mnt/c/Users/ajmsalgado/SynologyDrive/Universidad/TFM/pwm_enjoyer/versiones/v8 - postverano/wr_check.vhd
+INFO cocotb: Running command: ghdl -m --work=wr_check wr_check
+INFO cocotb: analyze /mnt/c/Users/ajmsalgado/SynologyDrive/Universidad/TFM/pwm_enjoyer/versiones/v8 - postverano/pwm_pkg.vhd
+INFO cocotb: analyze /mnt/c/Users/ajmsalgado/SynologyDrive/Universidad/TFM/pwm_enjoyer/versiones/v8 - postverano/wr_check.vhd
+INFO cocotb: elaborate wr_check
+INFO cocotb: Running command: ghdl -r --work=wr_check wr_check --vpi=/home/ajmsalgado/.local/lib/python3.12/site-packages/cocotb/libs/libcocotbvpi_ghdl.so --wave=wr_check.vcd
+ERROR cocotb: loading VPI module '/home/ajmsalgado/.local/lib/python3.12/site-packages/cocotb/libs/libcocotbvpi_ghdl.so'
+INFO cocotb:      -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.12.so.1.0'
+INFO cocotb:      -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/ajmsalgado/.local/lib/python3.12/site-packages/cocotb/simulator.cpython-312-x86_64-linux-gnu.so'
+INFO cocotb:      -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.12 interpreter at /usr/bin/python3
+INFO cocotb:      -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+ERROR cocotb: VPI module loaded!
+INFO cocotb:      0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1795728634[49m[39m
+INFO cocotb:      0.00ns [33mWARNING [49m[39m gpi                                [33mvpi_iterate returned NULL for type vpiInstance for object NULL[49m[39m
+INFO cocotb:      0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /home/ajmsalgado/.local/lib/python3.12/site-packages/cocotb[49m[39m
+INFO cocotb:      0.00ns INFO     cocotb.initialize                  Running on GHDL version 6.0.0-dev (tarball) [Dunoon edition][49m[39m
+INFO cocotb:      0.00ns INFO     cocotb.regression                  Running tests[49m[39m
+INFO cocotb:      0.00ns INFO     cocotb.regression                  [34mrunning[49m[39m wr_check_tb_auto.test_1_sin_errores (1/8)[49m[39m
+INFO cocotb: 
+INFO cocotb: *** Debug ***
+INFO cocotb:  Config: [8, 2, 1, 1, 1, 1, 1, 6, 2, 10]
+INFO cocotb:  N_ADDR: 10
+INFO cocotb: *************
+INFO cocotb: 
+INFO cocotb:    264.00ns INFO     cocotb.regression                  wr_check_tb_auto.test_1_sin_errores [32mpassed[49m[39m[49m[39m
+INFO cocotb:    264.00ns INFO     cocotb.regression                  [34mrunning[49m[39m wr_check_tb_auto.test_2_error_data_wr_inferior (2/8)[49m[39m
+INFO cocotb: 
+INFO cocotb: *** Debug ***
+INFO cocotb:  Config: [1, 0, 2, 5, 1, 1, 2, 5, 5, 1]
+INFO cocotb:  N_ADDR: 10
+INFO cocotb: *************
+INFO cocotb: 
+INFO cocotb:    536.00ns INFO     cocotb.regression                  wr_check_tb_auto.test_2_error_data_wr_inferior [32mpassed[49m[39m[49m[39m
+INFO cocotb:    536.00ns INFO     cocotb.regression                  [34mrunning[49m[39m wr_check_tb_auto.test_3_error_data_wr_superior (3/8)[49m[39m
+INFO cocotb: 
+INFO cocotb: *** Debug ***
+INFO cocotb:  Config: [9, 8, 33554432]
+INFO cocotb:  N_ADDR: 3
+INFO cocotb: *************
+INFO cocotb: 
+INFO cocotb:    752.00ns INFO     cocotb.regression                  wr_check_tb_auto.test_3_error_data_wr_superior [32mpassed[49m[39m[49m[39m
+INFO cocotb:    752.00ns INFO     cocotb.regression                  [34mrunning[49m[39m wr_check_tb_auto.test_4_error_n_addr_inferior (4/8)[49m[39m
+INFO cocotb: 
+INFO cocotb: *** Debug ***
+INFO cocotb:  Config: [4, 1, 1, 1]
+INFO cocotb:  N_ADDR: 3
+INFO cocotb: *************
+INFO cocotb: 
+INFO cocotb:    976.00ns INFO     cocotb.regression                  wr_check_tb_auto.test_4_error_n_addr_inferior [32mpassed[49m[39m[49m[39m
+INFO cocotb:    976.00ns INFO     cocotb.regression                  [34mrunning[49m[39m wr_check_tb_auto.test_5_error_n_addr_superior (5/8)[49m[39m
+INFO cocotb: 
+INFO cocotb: *** Debug ***
+INFO cocotb:  Config: [7, 9, 1]
+INFO cocotb:  N_ADDR: 4
+INFO cocotb: *************
+INFO cocotb: 
+INFO cocotb:   1192.00ns INFO     cocotb.regression                  wr_check_tb_auto.test_5_error_n_addr_superior [32mpassed[49m[39m[49m[39m
+INFO cocotb:   1192.00ns INFO     cocotb.regression                  [34mrunning[49m[39m wr_check_tb_auto.test_6_error_sum_val_inferior (6/8)[49m[39m
+INFO cocotb: 
+INFO cocotb: *** Debug ***
+INFO cocotb:  Config: [1]
+INFO cocotb:  N_ADDR: 1
+INFO cocotb: *************
+INFO cocotb: 
+INFO cocotb:   1392.00ns INFO     cocotb.regression                  wr_check_tb_auto.test_6_error_sum_val_inferior [32mpassed[49m[39m[49m[39m
+INFO cocotb:   1392.00ns INFO     cocotb.regression                  [34mrunning[49m[39m wr_check_tb_auto.test_7_error_sum_val_superior (7/8)[49m[39m
+INFO cocotb: 
+INFO cocotb: *** Debug ***
+INFO cocotb:  Config: [33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432, 33554432]
+INFO cocotb:  N_ADDR: 128
+INFO cocotb: *************
+INFO cocotb: 
+INFO cocotb:   2608.00ns INFO     cocotb.regression                  wr_check_tb_auto.test_7_error_sum_val_superior [32mpassed[49m[39m[49m[39m
+INFO cocotb:   2608.00ns INFO     cocotb.regression                  [34mrunning[49m[39m wr_check_tb_auto.test_8_sin_errores_reloj_lento (8/8)[49m[39m
+INFO cocotb: 
+INFO cocotb: *** Debug ***
+INFO cocotb:  Config: [7, 7, 1, 8, 2, 1, 5, 6, 5]
+INFO cocotb:  N_ADDR: 9
+INFO cocotb:  clk_rate: 3
+INFO cocotb: *************
+INFO cocotb: 
+INFO cocotb:   3016.00ns INFO     cocotb.regression                  wr_check_tb_auto.test_8_sin_errores_reloj_lento [32mpassed[49m[39m[49m[39m
+INFO cocotb:   3016.00ns INFO     cocotb.regression                  *********************************************************************************************************
+INFO cocotb:                                                         ** TEST                                             STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+INFO cocotb:                                                         *********************************************************************************************************
+INFO cocotb:                                                         ** wr_check_tb_auto.test_1_sin_errores              [32m PASS [49m[39m        264.00           0.00     146929.59  **
+INFO cocotb:                                                         ** wr_check_tb_auto.test_2_error_data_wr_inferior   [32m PASS [49m[39m        272.00           0.00     234093.07  **
+INFO cocotb:                                                         ** wr_check_tb_auto.test_3_error_data_wr_superior   [32m PASS [49m[39m        216.00           0.00     382646.96  **
+INFO cocotb:                                                         ** wr_check_tb_auto.test_4_error_n_addr_inferior    [32m PASS [49m[39m        224.00           0.00     348978.69  **
+INFO cocotb:                                                         ** wr_check_tb_auto.test_5_error_n_addr_superior    [32m PASS [49m[39m        216.00           0.00     349507.21  **
+INFO cocotb:                                                         ** wr_check_tb_auto.test_6_error_sum_val_inferior   [32m PASS [49m[39m        200.00           0.00     489869.50  **
+INFO cocotb:                                                         ** wr_check_tb_auto.test_7_error_sum_val_superior   [32m PASS [49m[39m       1216.00           0.01     108664.15  **
+INFO cocotb:                                                         ** wr_check_tb_auto.test_8_sin_errores_reloj_lento  [32m PASS [49m[39m        408.00           0.00     161973.67  **
+INFO cocotb:                                                         *********************************************************************************************************
+INFO cocotb:                                                         ** TESTS=8 PASS=8 FAIL=0 SKIP=0                                  3016.00           0.02     142710.87  **
+INFO cocotb:                                                         *********************************************************************************************************
+INFO cocotb:                                                         [49m[39m
+INFO cocotb: Results file: /mnt/c/Users/ajmsalgado/SynologyDrive/Universidad/TFM/pwm_enjoyer/versiones/v8 - postverano/autotest/sim_build/ce5f8m8f_results.xml
+Ejecutando wr_check_runner_cocotb.py...
+----------------------------------------
+----------------------------------------
+Obtenido wr_check.vcd.
+Directorio sim_build eliminado.
+Directorio __pycache__ eliminado.

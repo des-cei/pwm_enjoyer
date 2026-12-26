@@ -7,68 +7,35 @@
 
 // import axi_vip_pkg::*;  // NOTE : En Vivado 2024.2 esta librería está enlazada directamente
 import pwm_enjoyer_axi_vip_bd_axi_vip_0_0_pkg::*;
+import mapa_reg_pkg::*;
 
 module pwm_enjoyer_axi_tb();
 
     // Puertos
     bit         aclk_i;
     bit         aresetn_i;
-    bit[31:0]   pwms_o;
-    bit[2:0]    status_o;
+    bit[31:0]   pwm_o;
 
-    // Reloj
-    time clk_period = 8ns;
+    // Reloj lento
+    time clk_period = 20ns;
+    // El rápido está declarado en el BD
 
     // Señales
-    typedef enum logic [4:0] {
-        IDLE,
-        TEST_1_1,
-        TEST_1_2,
-        TEST_2,
-        TEST_3,
-        TEST_4_1,
-        TEST_4_2,
-        TEST_5,
-        TEST_6,
-        TEST_7,
-        TEST_8,
-        TEST_9_1,
-        TEST_9_2,
-        TEST_10_1,
-        TEST_10_2,
-        TEST_11_1,
-        TEST_11_2,
-        TEST_11_3,
-        TEST_12,
-        TEST_13,
-        TEST_14
-    } test_t;
-    test_t              test = IDLE;
-    bit[1:0] 	        resp;
-    parameter bit[31:0] addr_direcciones    = 32'h0000_0000;
-    parameter bit[31:0] addr_control        = 32'h0000_0004;
-    parameter bit[31:0] addr_wr_data        = 32'h0000_0008;
-    parameter bit[31:0] addr_wr_data_valid  = 32'h0000_000C;
-    parameter bit[31:0] addr_n_addr         = 32'h0000_0010;
-    parameter bit[31:0] addr_n_tot_cyc      = 32'h0000_0014;
-    parameter bit[31:0] addr_pwm_init       = 32'h0000_0018;
-    parameter bit[31:0] addr_redundancias   = 32'h0000_001C;
-    parameter bit[31:0] addr_errores        = 32'h0000_0020;
-    parameter bit[31:0] addr_status         = 32'h0000_0024;
-    parameter bit[31:0] addr_reset          = 32'h0000_0028;
+    typedef logic [8*9-1:0] txt_9_char_t;
+    txt_9_char_t            test = "";
+    bit[1:0]                resp;
 
     // UUT
     pwm_enjoyer_axi_vip_bd_wrapper UUT (
-        .aclk_i     (aclk_i),
-        .aresetn_i  (aresetn_i),
-        .pwms_o     (pwms_o),
-        .status_o   (status_o)
+        .aclk_i         (aclk_i),
+        .aresetn_i      (aresetn_i),
+        .pwm_o          (pwm_o)
         );
 
     // Declaración del Agente VIP
     pwm_enjoyer_axi_vip_bd_axi_vip_0_0_mst_t   master_agent;
     
-    // Reloj
+    // Reloj (lento)
     always #(clk_period/2) aclk_i = ~aclk_i;
 
     // Reset inicial
@@ -91,689 +58,648 @@ module pwm_enjoyer_axi_tb();
         wait (aresetn_i == 1'b1);
         #100ns
 
-        /////////////////////////////////////////////////////////////////////////////
-        // Test 1.1: Procedimiento normal (1 configuración)
-        // * PASSED
-        /////////////////////////////////////////////////////////////////////////////
-        test = TEST_1_1;
-        // PWM_0, 4 estados {1,5,3,1}, empezando a '1':
-        master_agent.AXI4LITE_WRITE_BURST(addr_direcciones,      0, 32'h0000_0001, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_control,          0, 32'h0000_0008, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_n_addr,           0, 32'h0000_0004, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_n_tot_cyc,        0, 32'h0000_000A, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_pwm_init,         0, 32'h0000_0001, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data,          0, 32'h0000_0001, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data_valid,    0, 32'h0000_0001, resp);
-        #(clk_period)
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data,          0, 32'h0000_0005, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data_valid,    0, 32'h0000_0001, resp);
-        #(clk_period)
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data,          0, 32'h0000_0003, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data_valid,    0, 32'h0000_0001, resp);
-        #(clk_period)
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data,          0, 32'h0000_0001, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data_valid,    0, 32'h0000_0001, resp);
-        #(clk_period)
-        // Actualizar
-        master_agent.AXI4LITE_WRITE_BURST(addr_control,          0, 32'h0000_0004, resp);
-        #50us
-        // Apagar
-        master_agent.AXI4LITE_WRITE_BURST(addr_direcciones,      0, 32'h0000_0001, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_control,          0, 32'h0000_0002, resp);
-        #50us
 
         /////////////////////////////////////////////////////////////////////////////
-        // Test 1.2: Procedimiento normal (3 configuraciones)
-        // * PASSED
+        // TEST 1.1 : Aplicación de 1 configuración en 1 módulo
         /////////////////////////////////////////////////////////////////////////////
-        test = TEST_1_2;
-        // PWM_0, 4 estados {1,5,3,1}, empezando a '1':
-        master_agent.AXI4LITE_WRITE_BURST(addr_direcciones,      0, 32'h0000_0001, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_control,          0, 32'h0000_0008, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_n_addr,           0, 32'h0000_0004, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_n_tot_cyc,        0, 32'h0000_000A, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_pwm_init,         0, 32'h0000_0001, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data,          0, 32'h0000_0001, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data_valid,    0, 32'h0000_0001, resp);
-        #(clk_period)
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data,          0, 32'h0000_0005, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data_valid,    0, 32'h0000_0001, resp);
-        #(clk_period)
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data,          0, 32'h0000_0003, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data_valid,    0, 32'h0000_0001, resp);
-        #(clk_period)
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data,          0, 32'h0000_0001, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data_valid,    0, 32'h0000_0001, resp);
-        #(clk_period)
-        // Actualizar
-        master_agent.AXI4LITE_WRITE_BURST(addr_control,          0, 32'h0000_0004, resp);
-        #50us
-        // PWM_0, 5 estados {1,1,10,4,1}, empezando a '0':
-        master_agent.AXI4LITE_WRITE_BURST(addr_direcciones,      0, 32'h0000_0001, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_control,          0, 32'h0000_0008, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_n_addr,           0, 32'h0000_0005, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_n_tot_cyc,        0, 32'h0000_0011, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_pwm_init,         0, 32'h0000_0000, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data,          0, 32'h0000_0001, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data_valid,    0, 32'h0000_0001, resp);
-        #(clk_period)
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data,          0, 32'h0000_0001, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data_valid,    0, 32'h0000_0001, resp);
-        #(clk_period)
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data,          0, 32'h0000_000A, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data_valid,    0, 32'h0000_0001, resp);
-        #(clk_period)
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data,          0, 32'h0000_0004, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data_valid,    0, 32'h0000_0001, resp);
-        #(clk_period)
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data,          0, 32'h0000_0001, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data_valid,    0, 32'h0000_0001, resp);
-        #(clk_period)
-        // Actualizar
-        master_agent.AXI4LITE_WRITE_BURST(addr_control,          0, 32'h0000_0004, resp);
-        #50us
-        // PWM_0, 3 estados {10,20,15}, empezando a '1':
-        master_agent.AXI4LITE_WRITE_BURST(addr_direcciones,      0, 32'h0000_0001, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_control,          0, 32'h0000_0008, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_n_addr,           0, 32'h0000_0003, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_n_tot_cyc,        0, 32'h0000_002D, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_pwm_init,         0, 32'h0000_0001, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data,          0, 32'h0000_000A, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data_valid,    0, 32'h0000_0001, resp);
-        #(clk_period)
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data,          0, 32'h0000_0014, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data_valid,    0, 32'h0000_0001, resp);
-        #(clk_period)
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data,          0, 32'h0000_000F, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data_valid,    0, 32'h0000_0001, resp);
-        #(clk_period)
-        // Actualizar
-        master_agent.AXI4LITE_WRITE_BURST(addr_control,          0, 32'h0000_0004, resp);
-        #50us
+        test = "TEST 1.1";
+        // PWM_0, configuración: 4 estados, [1,5,3,1], polaridad inicial '1'
+        master_agent.AXI4LITE_WRITE_BURST(REG_DIRECCIONES,      0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_N_ADDR,           0, 32'h0000_0004, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_INIT_POL,         0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA,          0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA_VALID,    0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA,          0, 32'h0000_0005, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA_VALID,    0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA,          0, 32'h0000_0003, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA_VALID,    0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA,          0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA_VALID,    0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0000, resp);
+        // Aplicar
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0002, resp);
+        #20us
         // Apagar
-        master_agent.AXI4LITE_WRITE_BURST(addr_direcciones,      0, 32'h0000_0001, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_control,          0, 32'h0000_0002, resp);
-        #50us
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0004, resp);
+        #20us
+
 
         /////////////////////////////////////////////////////////////////////////////
-        // Test 2: Valores mínimos
-        // * PASSED
+        // TEST 1.2 : Aplicación de varias configuraciones en 1 módulo
         /////////////////////////////////////////////////////////////////////////////
-        test = TEST_2;
-        // PWM_0, 2 estados {1,1}, empezando a '1':
-        master_agent.AXI4LITE_WRITE_BURST(addr_direcciones,      0, 32'h0000_0001, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_control,          0, 32'h0000_0008, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_n_addr,           0, 32'h0000_0002, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_n_tot_cyc,        0, 32'h0000_0002, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_pwm_init,         0, 32'h0000_0001, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data,          0, 32'h0000_0001, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data_valid,    0, 32'h0000_0001, resp);
-        #(clk_period)
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data,          0, 32'h0000_0001, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data_valid,    0, 32'h0000_0001, resp);
-        #(clk_period)
-        // Actualizar
-        master_agent.AXI4LITE_WRITE_BURST(addr_control,          0, 32'h0000_0004, resp);
-        #50us
+        test = "TEST 1.2";
+        // PWM_0, configuración: 4 estados, [1,5,3,1], polaridad inicial '1'
+        master_agent.AXI4LITE_WRITE_BURST(REG_DIRECCIONES,      0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_N_ADDR,           0, 32'h0000_0004, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_INIT_POL,         0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA,          0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA_VALID,    0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA,          0, 32'h0000_0005, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA_VALID,    0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA,          0, 32'h0000_0003, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA_VALID,    0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA,          0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA_VALID,    0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0000, resp);
+        // Aplicar
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0002, resp);
+        #20us
+        // PWM_0, configuración: 3 estados, [2,1,1], polaridad inicial '0'.
+        master_agent.AXI4LITE_WRITE_BURST(REG_DIRECCIONES,      0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_N_ADDR,           0, 32'h0000_0003, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_INIT_POL,         0, 32'h0000_0000, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA,          0, 32'h0000_0002, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA_VALID,    0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA,          0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA_VALID,    0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA,          0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA_VALID,    0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0000, resp);
+        // Aplicar
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0002, resp);
+        #20us
+        // PWM_0, configuración: 2 estados, [4,4], polaridad inicial '0'.
+        master_agent.AXI4LITE_WRITE_BURST(REG_DIRECCIONES,      0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_N_ADDR,           0, 32'h0000_0002, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_INIT_POL,         0, 32'h0000_0000, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA,          0, 32'h0000_0004, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA_VALID,    0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA,          0, 32'h0000_0004, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA_VALID,    0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0000, resp);
+        // Aplicar
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0002, resp);
+        #20us
         // Apagar
-        master_agent.AXI4LITE_WRITE_BURST(addr_direcciones,      0, 32'h0000_0001, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_control,          0, 32'h0000_0002, resp);
-        #50us
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0004, resp);
+        #20us
+
 
         /////////////////////////////////////////////////////////////////////////////
-        // Test 3: Valores por debajo de mínimos
-        // * PASSED
+        // TEST 1.3 : Aplicación simultánea de varias configuraciones en varios módulos. Apagado secuencial
         /////////////////////////////////////////////////////////////////////////////
-        test = TEST_3;
-        // PWM_0, 1 estados {1}, empezando a '1':
-        master_agent.AXI4LITE_WRITE_BURST(addr_direcciones,      0, 32'h0000_0001, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_control,          0, 32'h0000_0008, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_n_addr,           0, 32'h0000_0001, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_n_tot_cyc,        0, 32'h0000_0001, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_pwm_init,         0, 32'h0000_0001, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data,          0, 32'h0000_0001, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data_valid,    0, 32'h0000_0001, resp);
-        #(clk_period)
-        // Actualizar
-        master_agent.AXI4LITE_WRITE_BURST(addr_control,          0, 32'h0000_0004, resp);
-        #50us
-        // Apagar
-        master_agent.AXI4LITE_WRITE_BURST(addr_direcciones,      0, 32'h0000_0001, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_control,          0, 32'h0000_0002, resp);
-        #50us
+        test = "TEST 1.3";
+        // PWM_0, configuración: 4 estados, [1,5,3,1], polaridad inicial '1'
+        master_agent.AXI4LITE_WRITE_BURST(REG_DIRECCIONES,      0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_N_ADDR,           0, 32'h0000_0004, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_INIT_POL,         0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA,          0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA_VALID,    0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA,          0, 32'h0000_0005, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA_VALID,    0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA,          0, 32'h0000_0003, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA_VALID,    0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA,          0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA_VALID,    0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0000, resp);
+        // PWM_1, configuración: 3 estados, [2,1,1], polaridad inicial '0'
+        master_agent.AXI4LITE_WRITE_BURST(REG_DIRECCIONES,      0, 32'h0000_0002, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_N_ADDR,           0, 32'h0000_0003, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_INIT_POL,         0, 32'h0000_0000, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA,          0, 32'h0000_0002, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA_VALID,    0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA,          0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA_VALID,    0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA,          0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA_VALID,    0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0000, resp);
+        // PWM_2 y PWM_3, configuración: 2 estados, [3,7], polaridad inicial '1'
+        master_agent.AXI4LITE_WRITE_BURST(REG_DIRECCIONES,      0, 32'h0000_000C, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_N_ADDR,           0, 32'h0000_0002, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_INIT_POL,         0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA,          0, 32'h0000_0003, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA_VALID,    0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA,          0, 32'h0000_0007, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA_VALID,    0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0000, resp);
+        // Aplicar PWM_0, PWM_1, PWM_2 y PWM_3
+        master_agent.AXI4LITE_WRITE_BURST(REG_DIRECCIONES,      0, 32'h0000_000F, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0002, resp);
+        #20us
+        // Apagar PWM_0 y PWM_1
+        master_agent.AXI4LITE_WRITE_BURST(REG_DIRECCIONES,      0, 32'h0000_0003, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0004, resp);
+        #20us
+        // Apagar PWM_2 y PWM_3
+        master_agent.AXI4LITE_WRITE_BURST(REG_DIRECCIONES,      0, 32'h0000_000C, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0004, resp);
+        #20us
+
 
         /////////////////////////////////////////////////////////////////////////////
-        // Test 4.1: Valores máximos (en N_ADDR)
-        // * PASSED
+        // TEST 1.4 : Aplicación simultánea de varias configuraciones en varios módulos. Apagado por shutdown
         /////////////////////////////////////////////////////////////////////////////
-        test = TEST_4_1;
-        // PWM_0, 128 estados {desde 1 hasta 128}, empezando a '1':
-        master_agent.AXI4LITE_WRITE_BURST(addr_direcciones,      0, 32'h0000_0001, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_control,          0, 32'h0000_0008, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_n_addr,           0, 32'h0000_0080, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_n_tot_cyc,        0, 32'h0000_2040, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_pwm_init,         0, 32'h0000_0001, resp);
+        test = "TEST 1.4";
+        // PWM_0, configuración: 4 estados, [1,5,3,1], polaridad inicial '1'
+        master_agent.AXI4LITE_WRITE_BURST(REG_DIRECCIONES,      0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_N_ADDR,           0, 32'h0000_0004, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_INIT_POL,         0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA,          0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA_VALID,    0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA,          0, 32'h0000_0005, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA_VALID,    0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA,          0, 32'h0000_0003, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA_VALID,    0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA,          0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA_VALID,    0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0000, resp);
+        // PWM_1, configuración: 3 estados, [2,1,1], polaridad inicial '0'
+        master_agent.AXI4LITE_WRITE_BURST(REG_DIRECCIONES,      0, 32'h0000_0002, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_N_ADDR,           0, 32'h0000_0003, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_INIT_POL,         0, 32'h0000_0000, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA,          0, 32'h0000_0002, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA_VALID,    0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA,          0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA_VALID,    0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA,          0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA_VALID,    0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0000, resp);
+        // PWM_2 y PWM_3, configuración: 2 estados, [3,7], polaridad inicial '1'
+        master_agent.AXI4LITE_WRITE_BURST(REG_DIRECCIONES,      0, 32'h0000_000C, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_N_ADDR,           0, 32'h0000_0002, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_INIT_POL,         0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA,          0, 32'h0000_0003, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA_VALID,    0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA,          0, 32'h0000_0007, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA_VALID,    0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0000, resp);
+        // Aplicar PWM_0, PWM_1, PWM_2 y PWM_3
+        master_agent.AXI4LITE_WRITE_BURST(REG_DIRECCIONES,      0, 32'h0000_000F, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0002, resp);
+        #20us
+        // Shutdown
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0008, resp);
+        #20us
+
+
+        /////////////////////////////////////////////////////////////////////////////
+        // TEST 1.5 : Estimulación de todos los módulos. Apagado por shutdown
+        /////////////////////////////////////////////////////////////////////////////
+        test = "TEST 1.5";
+        // PWM_0 hasta PWM_31, configuración: 4 estados, [1,5,3,1], polaridad inicial '1'
+        master_agent.AXI4LITE_WRITE_BURST(REG_DIRECCIONES,      0, 32'hFFFF_FFFF, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_N_ADDR,           0, 32'h0000_0004, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_INIT_POL,         0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA,          0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA_VALID,    0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA,          0, 32'h0000_0005, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA_VALID,    0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA,          0, 32'h0000_0003, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA_VALID,    0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA,          0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA_VALID,    0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0000, resp);
+        // Aplicar
+        master_agent.AXI4LITE_WRITE_BURST(REG_DIRECCIONES,      0, 32'hFFFF_FFFF, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0002, resp);
+        #20us
+        // Shutdown
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0008, resp);
+        #20us
+
+
+        /////////////////////////////////////////////////////////////////////////////
+        // TEST 2.1 : Valores mínimos
+        /////////////////////////////////////////////////////////////////////////////
+        test = "TEST 2.1";
+        // PWM_0, configuración: 2 estados, [1,1], polaridad inicial '1'
+        master_agent.AXI4LITE_WRITE_BURST(REG_DIRECCIONES,      0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_N_ADDR,           0, 32'h0000_0002, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_INIT_POL,         0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA,          0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA_VALID,    0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA,          0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA_VALID,    0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0000, resp);
+        // Aplicar
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0002, resp);
+        #20us
+        // Apagar
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0004, resp);
+        #20us
+
+
+        /////////////////////////////////////////////////////////////////////////////
+        // TEST 2.2 : Valor máximo en N_ADDR
+        /////////////////////////////////////////////////////////////////////////////
+        test = "TEST 2.2";
+        // PWM_0, configuración: 128 estados, [1,2,3,...,128], polaridad inicial '1'
+        master_agent.AXI4LITE_WRITE_BURST(REG_DIRECCIONES,      0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_N_ADDR,           0, 32'h0000_0080, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_INIT_POL,         0, 32'h0000_0001, resp);
         for (int i = 0; i < 128; i++) begin
-            master_agent.AXI4LITE_WRITE_BURST(addr_wr_data,          0, 32'h0000_0001 + i, resp);
-            master_agent.AXI4LITE_WRITE_BURST(addr_wr_data_valid,    0, 32'h0000_0001, resp);
-            #(clk_period);
+            master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA,          0, 32'h0000_0001 + i, resp);
+            master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA_VALID,    0, 32'h0000_0001, resp);
         end
-        // Actualizar
-        master_agent.AXI4LITE_WRITE_BURST(addr_control,          0, 32'h0000_0004, resp);
-        #1ms
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0000, resp);
+        // Aplicar
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0002, resp);
+        #20us
         // Apagar
-        master_agent.AXI4LITE_WRITE_BURST(addr_direcciones,      0, 32'h0000_0001, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_control,          0, 32'h0000_0002, resp);
-        #500us
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0004, resp);
+        #20us
+
 
         /////////////////////////////////////////////////////////////////////////////
-        // Test 4.2: Valores máximos (en N_TOT_CYC)
-        // NOTE : Demasiado largo para el simulador
-        // TODO : Probar
+        // TEST 2.3 : Valor máximo en WR_DATA
+        // NOTE : Completado con éxito. Se comenta por su larga duración
         /////////////////////////////////////////////////////////////////////////////
-        // test = TEST_4_2;
-        // // PWM_0, 2 estados {FFFF_0000, 0000_FFFF}, empezando a '1':
-        // master_agent.AXI4LITE_WRITE_BURST(addr_direcciones,      0, 32'h0000_0001, resp);
-        // master_agent.AXI4LITE_WRITE_BURST(addr_control,          0, 32'h0000_0008, resp);
-        // master_agent.AXI4LITE_WRITE_BURST(addr_n_addr,           0, 32'h0000_0002, resp);
-        // master_agent.AXI4LITE_WRITE_BURST(addr_n_tot_cyc,        0, 32'hFFFF_FFFF, resp);
-        // master_agent.AXI4LITE_WRITE_BURST(addr_pwm_init,         0, 32'h0000_0001, resp);
-        // master_agent.AXI4LITE_WRITE_BURST(addr_wr_data,          0, 32'hFFFF_0000, resp);
-        // master_agent.AXI4LITE_WRITE_BURST(addr_wr_data_valid,    0, 32'h0000_0001, resp);
-        // #(clk_period)
-        // master_agent.AXI4LITE_WRITE_BURST(addr_wr_data,          0, 32'h0000_FFFF, resp);
-        // master_agent.AXI4LITE_WRITE_BURST(addr_wr_data_valid,    0, 32'h0000_0001, resp);
-        // #(clk_period)
-        // // Actualizar
-        // master_agent.AXI4LITE_WRITE_BURST(addr_control,          0, 32'h0000_0004, resp);
-        // #60s
+        // test = "TEST 2.3";
+        // // PWM_0, configuración: 2 estados, [500,33.554.431], polaridad inicial '0'
+        // master_agent.AXI4LITE_WRITE_BURST(REG_DIRECCIONES,      0, 32'h0000_0001, resp);
+        // master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0001, resp);
+        // master_agent.AXI4LITE_WRITE_BURST(REG_N_ADDR,           0, 32'h0000_0002, resp);
+        // master_agent.AXI4LITE_WRITE_BURST(REG_INIT_POL,         0, 32'h0000_0000, resp);
+        // master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA,          0, 32'h0000_01F4, resp);
+        // master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA_VALID,    0, 32'h0000_0001, resp);
+        // master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA,          0, 32'h01FF_FFFF, resp);
+        // master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA_VALID,    0, 32'h0000_0001, resp);
+        // master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0000, resp);
+        // // Aplicar
+        // master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0002, resp);
+        // #200ms
         // // Apagar
-        // master_agent.AXI4LITE_WRITE_BURST(addr_direcciones,      0, 32'h0000_0001, resp);
-        // master_agent.AXI4LITE_WRITE_BURST(addr_control,          0, 32'h0000_0002, resp);
-        // #60s
+        // master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0004, resp);
+        // #20us
+
 
         /////////////////////////////////////////////////////////////////////////////
-        // Test 5: Valores por encima de máximos: supera N_ADDR
-        // NOTE : Salta error de compilador
-        // * PASSED
+        // TEST 2.4 : Configuración máxima
+        // NOTE : Demasiado largo para simularlo
         /////////////////////////////////////////////////////////////////////////////
-        // test = TEST_5;
-        // // PWM_0, 129 estados {desde 1 hasta 129}, empezando a '1':
-        // master_agent.AXI4LITE_WRITE_BURST(addr_direcciones,      0, 32'h0000_0001, resp);
-        // master_agent.AXI4LITE_WRITE_BURST(addr_control,          0, 32'h0000_0008, resp);
-        // master_agent.AXI4LITE_WRITE_BURST(addr_n_addr,           0, 32'h0000_0081, resp);
-        // master_agent.AXI4LITE_WRITE_BURST(addr_n_tot_cyc,        0, 32'h0000_20C1, resp);
-        // master_agent.AXI4LITE_WRITE_BURST(addr_pwm_init,         0, 32'h0000_0001, resp);
-        // for (int i = 0; i < 129; i++) begin
-        //     master_agent.AXI4LITE_WRITE_BURST(addr_wr_data,          0, 32'h0000_0001 + i, resp);
-        //     master_agent.AXI4LITE_WRITE_BURST(addr_wr_data_valid,    0, 32'h0000_0001, resp);
-        //     #(clk_period);
+        // test = "TEST 2.4";
+        // // PWM_0, configuración: 128 estados, [33.554.431,...,33.554.431], polaridad inicial '1'
+        // master_agent.AXI4LITE_WRITE_BURST(REG_DIRECCIONES,      0, 32'h0000_0001, resp);
+        // master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0001, resp);
+        // master_agent.AXI4LITE_WRITE_BURST(REG_N_ADDR,           0, 32'h0000_0080, resp);
+        // master_agent.AXI4LITE_WRITE_BURST(REG_INIT_POL,         0, 32'h0000_0001, resp);
+        // for (int i = 0; i < 128; i++) begin
+        //     master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA,          0, 32'h01FF_FFFF, resp);
+        //     master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA_VALID,    0, 32'h0000_0001, resp);
         // end
-        // // Actualizar
-        // master_agent.AXI4LITE_WRITE_BURST(addr_control,          0, 32'h0000_0004, resp);
-        // #1ms
+        // master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0000, resp);
+        // // Aplicar
+        // master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0002, resp);
+        // #20us
         // // Apagar
-        // master_agent.AXI4LITE_WRITE_BURST(addr_direcciones,      0, 32'h0000_0001, resp);
-        // master_agent.AXI4LITE_WRITE_BURST(addr_control,          0, 32'h0000_0002, resp);
-        // #500us
+        // master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0004, resp);
+        // #20us
+
 
         /////////////////////////////////////////////////////////////////////////////
-        // Test 6: Puesta en marcha y apagado simultáneos
-        // * PASSED
+        // TEST 3.1 : Valor por debajo de mínimo en N_ADDR
         /////////////////////////////////////////////////////////////////////////////
-        test = TEST_6;
-        // PWM_0, PWM_1 y PWM_2, 100 estados {desde 100 hasta 1}, empezando a '0':
-        master_agent.AXI4LITE_WRITE_BURST(addr_direcciones,      0, 32'h0000_0007, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_control,          0, 32'h0000_0008, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_n_addr,           0, 32'h0000_0064, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_n_tot_cyc,        0, 32'h0000_13BA, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_pwm_init,         0, 32'h0000_0000, resp);
-        for (int i = 100; i > 0; i--) begin
-            master_agent.AXI4LITE_WRITE_BURST(addr_wr_data,          0, 32'h0000_0000 + i, resp);
-            master_agent.AXI4LITE_WRITE_BURST(addr_wr_data_valid,    0, 32'h0000_0001, resp);
-            #(clk_period);
-        end
-        // Actualizar
-        master_agent.AXI4LITE_WRITE_BURST(addr_control,          0, 32'h0000_0004, resp);
-        #1ms
+        test = "TEST 3.1";
+        // PWM_0, configuración: 1 estado, [1], polaridad inicial '1'
+        master_agent.AXI4LITE_WRITE_BURST(REG_DIRECCIONES,      0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_N_ADDR,           0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_INIT_POL,         0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA,          0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA_VALID,    0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0000, resp);
+        // Aplicar
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0002, resp);
+        #20us
         // Apagar
-        master_agent.AXI4LITE_WRITE_BURST(addr_direcciones,      0, 32'h0000_0007, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_control,          0, 32'h0000_0002, resp);
-        #500us
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0004, resp);
+        #20us
+
 
         /////////////////////////////////////////////////////////////////////////////
-        // Test 7: Puesta en marcha y apagado secuenciales
-        // * PASSED
+        // TEST 3.2 : Valor por debajo de mínimo en WR_DATA
         /////////////////////////////////////////////////////////////////////////////
-        test = TEST_7;
-        for (int i = 0; i < 4; i++) begin
-            // PWM_i, 4 estados {1,5,3,1}, empezando a '1':
-            master_agent.AXI4LITE_WRITE_BURST(addr_direcciones,      0, 32'h0000_0000 + 2**i, resp);
-            master_agent.AXI4LITE_WRITE_BURST(addr_control,          0, 32'h0000_0008, resp);
-            master_agent.AXI4LITE_WRITE_BURST(addr_n_addr,           0, 32'h0000_0004, resp);
-            master_agent.AXI4LITE_WRITE_BURST(addr_n_tot_cyc,        0, 32'h0000_000A, resp);
-            master_agent.AXI4LITE_WRITE_BURST(addr_pwm_init,         0, 32'h0000_0001, resp);
-            master_agent.AXI4LITE_WRITE_BURST(addr_wr_data,          0, 32'h0000_0001, resp);
-            master_agent.AXI4LITE_WRITE_BURST(addr_wr_data_valid,    0, 32'h0000_0001, resp);
-            #(clk_period);
-            master_agent.AXI4LITE_WRITE_BURST(addr_wr_data,          0, 32'h0000_0005, resp);
-            master_agent.AXI4LITE_WRITE_BURST(addr_wr_data_valid,    0, 32'h0000_0001, resp);
-            #(clk_period);
-            master_agent.AXI4LITE_WRITE_BURST(addr_wr_data,          0, 32'h0000_0003, resp);
-            master_agent.AXI4LITE_WRITE_BURST(addr_wr_data_valid,    0, 32'h0000_0001, resp);
-            #(clk_period);
-            master_agent.AXI4LITE_WRITE_BURST(addr_wr_data,          0, 32'h0000_0001, resp);
-            master_agent.AXI4LITE_WRITE_BURST(addr_wr_data_valid,    0, 32'h0000_0001, resp);
-            #(clk_period);
-            // Actualizar
-            master_agent.AXI4LITE_WRITE_BURST(addr_control,          0, 32'h0000_0004, resp);
-            #(clk_period);
-        end
-        #50us
-        for (int i = 0; i < 4; i++) begin 
-            // Apagar
-            master_agent.AXI4LITE_WRITE_BURST(addr_direcciones,      0, 32'h0000_0000 + 2**i, resp);
-            master_agent.AXI4LITE_WRITE_BURST(addr_control,          0, 32'h0000_0002, resp);
-            #(clk_period);
-        end
-        #50us;
-
-        /////////////////////////////////////////////////////////////////////////////
-        // Test 8: Shutdown
-        // * PASSED
-        /////////////////////////////////////////////////////////////////////////////
-        test = TEST_8;
-        for (int i = 0; i < 4; i++) begin
-            // PWM_i, 4 estados {1,5,3,1}, empezando a '1':
-            master_agent.AXI4LITE_WRITE_BURST(addr_direcciones,      0, 32'h0000_0000 + 2**i, resp);
-            master_agent.AXI4LITE_WRITE_BURST(addr_control,          0, 32'h0000_0008, resp);
-            master_agent.AXI4LITE_WRITE_BURST(addr_n_addr,           0, 32'h0000_0004, resp);
-            master_agent.AXI4LITE_WRITE_BURST(addr_n_tot_cyc,        0, 32'h0000_000A, resp);
-            master_agent.AXI4LITE_WRITE_BURST(addr_pwm_init,         0, 32'h0000_0001, resp);
-            master_agent.AXI4LITE_WRITE_BURST(addr_wr_data,          0, 32'h0000_0001, resp);
-            master_agent.AXI4LITE_WRITE_BURST(addr_wr_data_valid,    0, 32'h0000_0001, resp);
-            #(clk_period);
-            master_agent.AXI4LITE_WRITE_BURST(addr_wr_data,          0, 32'h0000_0005, resp);
-            master_agent.AXI4LITE_WRITE_BURST(addr_wr_data_valid,    0, 32'h0000_0001, resp);
-            #(clk_period);
-            master_agent.AXI4LITE_WRITE_BURST(addr_wr_data,          0, 32'h0000_0003, resp);
-            master_agent.AXI4LITE_WRITE_BURST(addr_wr_data_valid,    0, 32'h0000_0001, resp);
-            #(clk_period);
-            master_agent.AXI4LITE_WRITE_BURST(addr_wr_data,          0, 32'h0000_0001, resp);
-            master_agent.AXI4LITE_WRITE_BURST(addr_wr_data_valid,    0, 32'h0000_0001, resp);
-            #(clk_period);
-            // Actualizar
-            master_agent.AXI4LITE_WRITE_BURST(addr_control,          0, 32'h0000_0004, resp);
-            #(clk_period);
-        end
-        #50us
-        // Apagar todo
-        master_agent.AXI4LITE_WRITE_BURST(addr_control,          0, 32'h0000_0001, resp);
-        #50us;
-
-        /////////////////////////////////////////////////////////////////////////////
-        // Test 9.1: Configuración incoherente por N_ADDR (menor de lo esperado)
-        // * PASSED
-        /////////////////////////////////////////////////////////////////////////////
-        test = TEST_9_1;
-        // PWM_0, 3 estados {1,5,3}, aunque se esperan 4, empezando a '1':
-        master_agent.AXI4LITE_WRITE_BURST(addr_direcciones,      0, 32'h0000_0001, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_control,          0, 32'h0000_0008, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_n_addr,           0, 32'h0000_0004, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_n_tot_cyc,        0, 32'h0000_0009, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_pwm_init,         0, 32'h0000_0001, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data,          0, 32'h0000_0001, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data_valid,    0, 32'h0000_0001, resp);
-        #(clk_period)
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data,          0, 32'h0000_0005, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data_valid,    0, 32'h0000_0001, resp);
-        #(clk_period)
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data,          0, 32'h0000_0003, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data_valid,    0, 32'h0000_0001, resp);
-        #(clk_period)
-        // Actualizar
-        master_agent.AXI4LITE_WRITE_BURST(addr_control,          0, 32'h0000_0004, resp);
-        #50us
-
-        /////////////////////////////////////////////////////////////////////////////
-        // Test 9.2: Configuración incoherente por N_ADDR (mayor de lo esperado)
-        // * PASSED
-        /////////////////////////////////////////////////////////////////////////////
-        test = TEST_9_2;
-        // PWM_0, 5 estados {1,5,3,3,1}, aunque se esperan 4, empezando a '1':
-        master_agent.AXI4LITE_WRITE_BURST(addr_direcciones,      0, 32'h0000_0001, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_control,          0, 32'h0000_0008, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_n_addr,           0, 32'h0000_0004, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_n_tot_cyc,        0, 32'h0000_000D, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_pwm_init,         0, 32'h0000_0001, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data,          0, 32'h0000_0001, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data_valid,    0, 32'h0000_0001, resp);
-        #(clk_period)
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data,          0, 32'h0000_0005, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data_valid,    0, 32'h0000_0001, resp);
-        #(clk_period)
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data,          0, 32'h0000_0003, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data_valid,    0, 32'h0000_0001, resp);
-        #(clk_period)
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data,          0, 32'h0000_0003, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data_valid,    0, 32'h0000_0001, resp);
-        #(clk_period)
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data,          0, 32'h0000_0001, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data_valid,    0, 32'h0000_0001, resp);
-        #(clk_period)
-        // Actualizar
-        master_agent.AXI4LITE_WRITE_BURST(addr_control,          0, 32'h0000_0004, resp);
-        #50us
-
-        /////////////////////////////////////////////////////////////////////////////
-        // Test 10.1: Configuración incoherente por N_TOT_CYC (menor de lo esperado)
-        // * PASSED
-        /////////////////////////////////////////////////////////////////////////////
-        test = TEST_10_1;
-        // PWM_0, 4 estados {1,5,3,1}, empezando a '1'. Suma escrita =  11:
-        master_agent.AXI4LITE_WRITE_BURST(addr_direcciones,      0, 32'h0000_0001, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_control,          0, 32'h0000_0008, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_n_addr,           0, 32'h0000_0004, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_n_tot_cyc,        0, 32'h0000_000B, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_pwm_init,         0, 32'h0000_0001, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data,          0, 32'h0000_0001, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data_valid,    0, 32'h0000_0001, resp);
-        #(clk_period)
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data,          0, 32'h0000_0005, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data_valid,    0, 32'h0000_0001, resp);
-        #(clk_period)
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data,          0, 32'h0000_0003, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data_valid,    0, 32'h0000_0001, resp);
-        #(clk_period)
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data,          0, 32'h0000_0001, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data_valid,    0, 32'h0000_0001, resp);
-        #(clk_period)
-        // Actualizar
-        master_agent.AXI4LITE_WRITE_BURST(addr_control,          0, 32'h0000_0004, resp);
-        #50us
-
-        /////////////////////////////////////////////////////////////////////////////
-        // Test 10.2: Configuración incoherente por N_TOT_CYC (mayor de lo esperado)
-        // * PASSED
-        /////////////////////////////////////////////////////////////////////////////
-        test = TEST_10_2;
-        // PWM_0, 4 estados {1,5,3,1}, empezando a '1'. Suma escrita =  9:
-        master_agent.AXI4LITE_WRITE_BURST(addr_direcciones,      0, 32'h0000_0001, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_control,          0, 32'h0000_0008, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_n_addr,           0, 32'h0000_0004, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_n_tot_cyc,        0, 32'h0000_0009, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_pwm_init,         0, 32'h0000_0001, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data,          0, 32'h0000_0001, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data_valid,    0, 32'h0000_0001, resp);
-        #(clk_period)
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data,          0, 32'h0000_0005, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data_valid,    0, 32'h0000_0001, resp);
-        #(clk_period)
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data,          0, 32'h0000_0003, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data_valid,    0, 32'h0000_0001, resp);
-        #(clk_period)
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data,          0, 32'h0000_0001, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data_valid,    0, 32'h0000_0001, resp);
-        #(clk_period)
-        // Actualizar
-        master_agent.AXI4LITE_WRITE_BURST(addr_control,          0, 32'h0000_0004, resp);
-        #50us
-
-        /////////////////////////////////////////////////////////////////////////////
-        // Test 11.1: Secuencia de programación incorrecta (config > update > update > config > update)
-        // * PASSED
-        /////////////////////////////////////////////////////////////////////////////
-        test = TEST_11_1;
-        // PWM_0, 4 estados {1,5,3,1}, empezando a '1':
-        master_agent.AXI4LITE_WRITE_BURST(addr_direcciones,      0, 32'h0000_0001, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_control,          0, 32'h0000_0008, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_n_addr,           0, 32'h0000_0004, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_n_tot_cyc,        0, 32'h0000_000A, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_pwm_init,         0, 32'h0000_0001, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data,          0, 32'h0000_0001, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data_valid,    0, 32'h0000_0001, resp);
-        #(clk_period)
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data,          0, 32'h0000_0005, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data_valid,    0, 32'h0000_0001, resp);
-        #(clk_period)
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data,          0, 32'h0000_0003, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data_valid,    0, 32'h0000_0001, resp);
-        #(clk_period)
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data,          0, 32'h0000_0001, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data_valid,    0, 32'h0000_0001, resp);
-        #(clk_period)
-        // Actualizar
-        master_agent.AXI4LITE_WRITE_BURST(addr_control,          0, 32'h0000_0004, resp);
-        #50us
-        // Actualizar (anticipado)
-        master_agent.AXI4LITE_WRITE_BURST(addr_control,          0, 32'h0000_0004, resp);
-        #50us
-        // PWM_0, 3 estados {10,20,15}, empezando a '1':
-        master_agent.AXI4LITE_WRITE_BURST(addr_direcciones,      0, 32'h0000_0001, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_control,          0, 32'h0000_0008, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_n_addr,           0, 32'h0000_0003, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_n_tot_cyc,        0, 32'h0000_002D, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_pwm_init,         0, 32'h0000_0001, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data,          0, 32'h0000_000A, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data_valid,    0, 32'h0000_0001, resp);
-        #(clk_period)
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data,          0, 32'h0000_0014, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data_valid,    0, 32'h0000_0001, resp);
-        #(clk_period)
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data,          0, 32'h0000_000F, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data_valid,    0, 32'h0000_0001, resp);
-        #(clk_period)
-        // Actualizar
-        master_agent.AXI4LITE_WRITE_BURST(addr_control,          0, 32'h0000_0004, resp);
-        #50us
+        test = "TEST 3.2";
+        // PWM_0, configuración: 4 estados, [1,0,3,1], polaridad inicial '1'
+        master_agent.AXI4LITE_WRITE_BURST(REG_DIRECCIONES,      0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_N_ADDR,           0, 32'h0000_0004, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_INIT_POL,         0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA,          0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA_VALID,    0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA,          0, 32'h0000_0000, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA_VALID,    0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA,          0, 32'h0000_0003, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA_VALID,    0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA,          0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA_VALID,    0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0000, resp);
+        // Aplicar
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0002, resp);
+        #20us
         // Apagar
-        master_agent.AXI4LITE_WRITE_BURST(addr_direcciones,      0, 32'h0000_0001, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_control,          0, 32'h0000_0002, resp);
-        #50us
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0004, resp);
+        #20us
+        
 
         /////////////////////////////////////////////////////////////////////////////
-        // Test 11.2: Secuencia de programación incorrecta (config > update > con//update//fig > update)
-        // * PASSED
+        // TEST 3.3 : Valor por encima de máximo en N_ADDR
         /////////////////////////////////////////////////////////////////////////////
-        test = TEST_11_2;
-        // PWM_0, 4 estados {1,5,3,1}, empezando a '1':
-        master_agent.AXI4LITE_WRITE_BURST(addr_direcciones,      0, 32'h0000_0001, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_control,          0, 32'h0000_0008, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_n_addr,           0, 32'h0000_0004, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_n_tot_cyc,        0, 32'h0000_000A, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_pwm_init,         0, 32'h0000_0001, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data,          0, 32'h0000_0001, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data_valid,    0, 32'h0000_0001, resp);
-        #(clk_period)
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data,          0, 32'h0000_0005, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data_valid,    0, 32'h0000_0001, resp);
-        #(clk_period)
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data,          0, 32'h0000_0003, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data_valid,    0, 32'h0000_0001, resp);
-        #(clk_period)
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data,          0, 32'h0000_0001, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data_valid,    0, 32'h0000_0001, resp);
-        #(clk_period)
-        // Actualizar
-        master_agent.AXI4LITE_WRITE_BURST(addr_control,          0, 32'h0000_0004, resp);
-        #50us
-        // PWM_0, 3 estados {10,20,15}, empezando a '1':
-        master_agent.AXI4LITE_WRITE_BURST(addr_direcciones,      0, 32'h0000_0001, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_control,          0, 32'h0000_0008, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_n_addr,           0, 32'h0000_0003, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_n_tot_cyc,        0, 32'h0000_002D, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_pwm_init,         0, 32'h0000_0001, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data,          0, 32'h0000_000A, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data_valid,    0, 32'h0000_0001, resp);
-        #(clk_period)
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data,          0, 32'h0000_0014, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data_valid,    0, 32'h0000_0001, resp);
-        #(clk_period)
-            // Actualizar (anticipado)
-            master_agent.AXI4LITE_WRITE_BURST(addr_control,          0, 32'h0000_0004, resp);
-            #50us
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data,          0, 32'h0000_000F, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data_valid,    0, 32'h0000_0001, resp);
-        #(clk_period)
-        // Actualizar
-        master_agent.AXI4LITE_WRITE_BURST(addr_control,          0, 32'h0000_0004, resp);
-        #50us
+        test = "TEST 3.3";
+        // PWM_0, configuración: 129 estados, [1,2,3,...,129], polaridad inicial '1'
+        master_agent.AXI4LITE_WRITE_BURST(REG_DIRECCIONES,      0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_N_ADDR,           0, 32'h0000_0081, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_INIT_POL,         0, 32'h0000_0001, resp);
+        for (int i = 0; i < 129; i++) begin
+            master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA,          0, 32'h0000_0001 + i, resp);
+            master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA_VALID,    0, 32'h0000_0001, resp);
+        end
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0000, resp);
+        // Aplicar
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0002, resp);
+        #20us
         // Apagar
-        master_agent.AXI4LITE_WRITE_BURST(addr_direcciones,      0, 32'h0000_0001, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_control,          0, 32'h0000_0002, resp);
-        #50us
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0004, resp);
+        #20us
+
 
         /////////////////////////////////////////////////////////////////////////////
-        // Test 11.3: Secuencia de programación incorrecta (config > update > config//update)
-        // * PASSED
+        // TEST 3.4 : Valor por encima de máximo en WR_DATA
         /////////////////////////////////////////////////////////////////////////////
-        test = TEST_11_3;
-        // PWM_0, 4 estados {1,5,3,1}, empezando a '1':
-        master_agent.AXI4LITE_WRITE_BURST(addr_direcciones,      0, 32'h0000_0001, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_control,          0, 32'h0000_0008, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_n_addr,           0, 32'h0000_0004, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_n_tot_cyc,        0, 32'h0000_000A, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_pwm_init,         0, 32'h0000_0001, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data,          0, 32'h0000_0001, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data_valid,    0, 32'h0000_0001, resp);
-        #(clk_period)
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data,          0, 32'h0000_0005, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data_valid,    0, 32'h0000_0001, resp);
-        #(clk_period)
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data,          0, 32'h0000_0003, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data_valid,    0, 32'h0000_0001, resp);
-        #(clk_period)
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data,          0, 32'h0000_0001, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data_valid,    0, 32'h0000_0001, resp);
-        #(clk_period)
-        // Actualizar
-        master_agent.AXI4LITE_WRITE_BURST(addr_control,          0, 32'h0000_0004, resp);
-        #50us
-        // PWM_0, 3 estados {10,20,15}, empezando a '1':
-        master_agent.AXI4LITE_WRITE_BURST(addr_direcciones,      0, 32'h0000_0001, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_control,          0, 32'h0000_0008, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_n_addr,           0, 32'h0000_0003, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_n_tot_cyc,        0, 32'h0000_002D, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_pwm_init,         0, 32'h0000_0001, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data,          0, 32'h0000_000A, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data_valid,    0, 32'h0000_0001, resp);
-        #(clk_period)
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data,          0, 32'h0000_0014, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data_valid,    0, 32'h0000_0001, resp);
-        #(clk_period)
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data,          0, 32'h0000_000F, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data_valid,    0, 32'h0000_0001, resp);
-        // Actualizar (sin wait clk_period previo)
-        master_agent.AXI4LITE_WRITE_BURST(addr_control,          0, 32'h0000_0004, resp);
-        #50us
-        // Actualizar
-        master_agent.AXI4LITE_WRITE_BURST(addr_control,          0, 32'h0000_0004, resp);
-        #50us
+        test = "TEST 3.4";
+        // PWM_0, configuración: 2 estados, [1,33.554.431], polaridad inicial '1'
+        master_agent.AXI4LITE_WRITE_BURST(REG_DIRECCIONES,      0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_N_ADDR,           0, 32'h0000_0002, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_INIT_POL,         0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA,          0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA_VALID,    0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA,          0, 32'h0200_0000, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA_VALID,    0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0000, resp);
+        // Aplicar
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0002, resp);
+        #20us
         // Apagar
-        master_agent.AXI4LITE_WRITE_BURST(addr_direcciones,      0, 32'h0000_0001, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_control,          0, 32'h0000_0002, resp);
-        #50us
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0004, resp);
+        #20us
+
 
         /////////////////////////////////////////////////////////////////////////////
-        // Test 12: Carga de configuraciones seguidas sin actualización intermedia
-        // * PASSED
+        // TEST 3.5 : Valor por encima de máximo en la suma de estados
         /////////////////////////////////////////////////////////////////////////////
-        test = TEST_12;
-        // PWM_0, 4 estados {1,5,3,1}, empezando a '1':
-        master_agent.AXI4LITE_WRITE_BURST(addr_direcciones,      0, 32'h0000_0001, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_control,          0, 32'h0000_0008, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_n_addr,           0, 32'h0000_0004, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_n_tot_cyc,        0, 32'h0000_000A, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_pwm_init,         0, 32'h0000_0001, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data,          0, 32'h0000_0001, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data_valid,    0, 32'h0000_0001, resp);
-        #(clk_period)
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data,          0, 32'h0000_0005, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data_valid,    0, 32'h0000_0001, resp);
-        #(clk_period)
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data,          0, 32'h0000_0003, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data_valid,    0, 32'h0000_0001, resp);
-        #(clk_period)
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data,          0, 32'h0000_0001, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data_valid,    0, 32'h0000_0001, resp);
-        #(clk_period)
-        #50us
-        // PWM_0, 3 estados {10,20,15}, empezando a '1':
-        master_agent.AXI4LITE_WRITE_BURST(addr_direcciones,      0, 32'h0000_0001, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_control,          0, 32'h0000_0008, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_n_addr,           0, 32'h0000_0003, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_n_tot_cyc,        0, 32'h0000_002D, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_pwm_init,         0, 32'h0000_0001, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data,          0, 32'h0000_000A, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data_valid,    0, 32'h0000_0001, resp);
-        #(clk_period)
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data,          0, 32'h0000_0014, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data_valid,    0, 32'h0000_0001, resp);
-        #(clk_period)
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data,          0, 32'h0000_000F, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data_valid,    0, 32'h0000_0001, resp);
-        #(clk_period)
-        // Actualizar
-        master_agent.AXI4LITE_WRITE_BURST(addr_control,          0, 32'h0000_0004, resp);
-        #50us
+        test = "TEST 3.5";
+        // PWM_0, configuración: 129 estados, [33.554.432,…,33.554.432], polaridad inicial '1'
+        master_agent.AXI4LITE_WRITE_BURST(REG_DIRECCIONES,      0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_N_ADDR,           0, 32'h0000_0081, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_INIT_POL,         0, 32'h0000_0001, resp);
+        for (int i = 0; i < 129; i++) begin
+            master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA,          0, 32'h0200_0000, resp);
+            master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA_VALID,    0, 32'h0000_0001, resp);
+        end
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0000, resp);
+        // Aplicar
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0002, resp);
+        #20us
+        // Apagar
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0004, resp);
+        #20us
+        
 
         /////////////////////////////////////////////////////////////////////////////
-        // Test 13: Redundancias
-        // TODO : TBD
+        // TEST 4.1 : Menos datos de los indicados
         /////////////////////////////////////////////////////////////////////////////
+        test = "TEST 4.1";
+        // PWM_0, configuración: 3 estados, [1,5,3,1], polaridad inicial '1'
+        master_agent.AXI4LITE_WRITE_BURST(REG_DIRECCIONES,      0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_N_ADDR,           0, 32'h0000_0003, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_INIT_POL,         0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA,          0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA_VALID,    0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA,          0, 32'h0000_0005, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA_VALID,    0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA,          0, 32'h0000_0003, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA_VALID,    0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA,          0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA_VALID,    0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0000, resp);
+        // Aplicar
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0002, resp);
+        #20us
+        // Apagar
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0004, resp);
+        #20us
+        
 
         /////////////////////////////////////////////////////////////////////////////
-        // Test 14: Reset
-        // * PASSED
+        // TEST 4.2 : Más datos de los indicados
         /////////////////////////////////////////////////////////////////////////////
-        test = TEST_14;
-        // PWM_0, 4 estados {1,5,3,1}, empezando a '1':
-        master_agent.AXI4LITE_WRITE_BURST(addr_direcciones,      0, 32'h0000_0001, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_control,          0, 32'h0000_0008, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_n_addr,           0, 32'h0000_0004, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_n_tot_cyc,        0, 32'h0000_000A, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_pwm_init,         0, 32'h0000_0001, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data,          0, 32'h0000_0001, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data_valid,    0, 32'h0000_0001, resp);
-        #(clk_period)
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data,          0, 32'h0000_0005, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data_valid,    0, 32'h0000_0001, resp);
-        #(clk_period)
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data,          0, 32'h0000_0003, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data_valid,    0, 32'h0000_0001, resp);
-        #(clk_period)
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data,          0, 32'h0000_0001, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data_valid,    0, 32'h0000_0001, resp);
-        #(clk_period)
-        // Actualizar
-        master_agent.AXI4LITE_WRITE_BURST(addr_control,          0, 32'h0000_0004, resp);
-        #50us
-        // // Reset
-        // aresetn_i = 0;
-        // #(clk_period)
-        // aresetn_i = 1;
-        // #50us
+        test = "TEST 4.2";
+        // PWM_0, configuración: 5 estados, [1,5,3,1], polaridad inicial '1'
+        master_agent.AXI4LITE_WRITE_BURST(REG_DIRECCIONES,      0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_N_ADDR,           0, 32'h0000_0005, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_INIT_POL,         0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA,          0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA_VALID,    0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA,          0, 32'h0000_0005, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA_VALID,    0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA,          0, 32'h0000_0003, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA_VALID,    0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA,          0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA_VALID,    0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0000, resp);
+        // Aplicar
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0002, resp);
+        #20us
+        // Apagar
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0004, resp);
+        #20us
+        
+
+        /////////////////////////////////////////////////////////////////////////////
+        // TEST 5.1 : Aplicar antes de configurar
+        /////////////////////////////////////////////////////////////////////////////
+        test = "TEST 5.1";
+        // PWM_0, configuración: 4 estados, [1,5,3,1], polaridad inicial '1'
+        master_agent.AXI4LITE_WRITE_BURST(REG_DIRECCIONES,      0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0002, resp);    // Aplicar incorrecto
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_N_ADDR,           0, 32'h0000_0004, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_INIT_POL,         0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA,          0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA_VALID,    0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA,          0, 32'h0000_0005, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA_VALID,    0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA,          0, 32'h0000_0003, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA_VALID,    0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA,          0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA_VALID,    0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0000, resp);
+        // Aplicar
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0002, resp);
+        #20us
+        // Apagar
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0004, resp);
+        #20us
+        
+
+        /////////////////////////////////////////////////////////////////////////////
+        // TEST 5.2 : Aplicar durante configuración
+        /////////////////////////////////////////////////////////////////////////////
+        test = "TEST 5.2";
+        // PWM_0, configuración: 4 estados, [1,5,3,1], polaridad inicial '1'
+        master_agent.AXI4LITE_WRITE_BURST(REG_DIRECCIONES,      0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_N_ADDR,           0, 32'h0000_0004, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_INIT_POL,         0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA,          0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA_VALID,    0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA,          0, 32'h0000_0005, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA_VALID,    0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0002, resp);    // Aplicar incorrecto
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA,          0, 32'h0000_0003, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA_VALID,    0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA,          0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA_VALID,    0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0000, resp);
+        // Aplicar
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0002, resp);
+        #20us
+        // Apagar
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0004, resp);
+        #20us
+        
+
+        /////////////////////////////////////////////////////////////////////////////
+        // TEST 5.3 : Aplicar 2 configuraciones cortas mientras termina una muy larga
+        /////////////////////////////////////////////////////////////////////////////
+        test = "TEST 5.3";
+        // PWM_0, configuración: 4 estados, [1,250.000,250.000,250.000], polaridad inicial '1'
+        master_agent.AXI4LITE_WRITE_BURST(REG_DIRECCIONES,      0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_N_ADDR,           0, 32'h0000_0004, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_INIT_POL,         0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA,          0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA_VALID,    0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA,          0, 32'h0003_D090, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA_VALID,    0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA,          0, 32'h0003_D090, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA_VALID,    0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA,          0, 32'h0003_D090, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA_VALID,    0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0000, resp);
+        // Aplicar
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0002, resp);
+        #20us
+        // PWM_0, configuración: 2 estados, [2,3], polaridad inicial '1'
+        master_agent.AXI4LITE_WRITE_BURST(REG_DIRECCIONES,      0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_N_ADDR,           0, 32'h0000_0002, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_INIT_POL,         0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA,          0, 32'h0000_0002, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA_VALID,    0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA,          0, 32'h0000_0003, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA_VALID,    0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0000, resp);
+        // Aplicar
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0002, resp);
+        #20us
+        // PWM_0, configuración: 2 estados, [4,5], polaridad inicial '1'
+        master_agent.AXI4LITE_WRITE_BURST(REG_DIRECCIONES,      0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_N_ADDR,           0, 32'h0000_0002, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_INIT_POL,         0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA,          0, 32'h0000_0004, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA_VALID,    0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA,          0, 32'h0000_0005, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA_VALID,    0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0000, resp);
+        // Aplicar
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0002, resp);
+        #5ms
+        // Apagar
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0004, resp);
+        #5ms
+        
+
+        /////////////////////////////////////////////////////////////////////////////
+        // TEST 5.4 : Escribir 2 configuraciones sin aplicación
+        /////////////////////////////////////////////////////////////////////////////
+        test = "TEST 5.4";
+        // PWM_0, configuración: 2 estados, [2,3], polaridad inicial '1'
+        master_agent.AXI4LITE_WRITE_BURST(REG_DIRECCIONES,      0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_N_ADDR,           0, 32'h0000_0002, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_INIT_POL,         0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA,          0, 32'h0000_0002, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA_VALID,    0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA,          0, 32'h0000_0003, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA_VALID,    0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0000, resp);
+        // Espera
+        #20us
+        // PWM_0, configuración: 2 estados, [4,5], polaridad inicial '1'
+        master_agent.AXI4LITE_WRITE_BURST(REG_DIRECCIONES,      0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_N_ADDR,           0, 32'h0000_0002, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_INIT_POL,         0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA,          0, 32'h0000_0004, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA_VALID,    0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA,          0, 32'h0000_0005, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA_VALID,    0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0000, resp);
+        // Aplicar
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0002, resp);
+        #20us
+        // Apagar
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0004, resp);
+        #20us
+        
+
+        /////////////////////////////////////////////////////////////////////////////
+        // TEST 6.1 : Reset global
+        /////////////////////////////////////////////////////////////////////////////
+        test = "TEST 6.1";
+        // PWM_0, configuración: 2 estados, [2,3], polaridad inicial '1'
+        master_agent.AXI4LITE_WRITE_BURST(REG_DIRECCIONES,      0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_N_ADDR,           0, 32'h0000_0002, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_INIT_POL,         0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA,          0, 32'h0000_0002, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA_VALID,    0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA,          0, 32'h0000_0003, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA_VALID,    0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0000, resp);
+        // Aplicar
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0002, resp);
+        #20us
         // Reset
-        master_agent.AXI4LITE_WRITE_BURST(addr_reset,           0, 32'h0000_0001, resp);
-        #50us
-        // PWM_0, 3 estados {10,20,15}, empezando a '1':
-        master_agent.AXI4LITE_WRITE_BURST(addr_direcciones,      0, 32'h0000_0001, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_control,          0, 32'h0000_0008, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_n_addr,           0, 32'h0000_0003, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_n_tot_cyc,        0, 32'h0000_002D, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_pwm_init,         0, 32'h0000_0001, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data,          0, 32'h0000_000A, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data_valid,    0, 32'h0000_0001, resp);
-        #(clk_period)
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data,          0, 32'h0000_0014, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data_valid,    0, 32'h0000_0001, resp);
-        #(clk_period)
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data,          0, 32'h0000_000F, resp);
-        master_agent.AXI4LITE_WRITE_BURST(addr_wr_data_valid,    0, 32'h0000_0001, resp);
-        #(clk_period)
-        // Actualizar
-        master_agent.AXI4LITE_WRITE_BURST(addr_control,          0, 32'h0000_0004, resp);
-        #50us
+        master_agent.AXI4LITE_WRITE_BURST(REG_RESET,            0, 32'h0000_0001, resp);
+        #20us
+        // PWM_0, configuración: 2 estados, [4,5], polaridad inicial '1'
+        master_agent.AXI4LITE_WRITE_BURST(REG_DIRECCIONES,      0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_N_ADDR,           0, 32'h0000_0002, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_INIT_POL,         0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA,          0, 32'h0000_0004, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA_VALID,    0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA,          0, 32'h0000_0005, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_WR_DATA_VALID,    0, 32'h0000_0001, resp);
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0000, resp);
+        // Aplicar
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0002, resp);
+        #20us
+        // Apagar
+        master_agent.AXI4LITE_WRITE_BURST(REG_CONTROL,          0, 32'h0000_0004, resp);
+        #20us
+
 
         $finish;
     end

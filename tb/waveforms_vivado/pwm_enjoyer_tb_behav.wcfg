@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wave_config>
+   <wave_state>
+   </wave_state>
+   <db_ref_list>
+      <db_ref path="pwm_enjoyer_tb_behav.wdb" id="1">
+         <top_modules>
+            <top_module name="glbl" />
+            <top_module name="pwm_enjoyer_tb" />
+            <top_module name="pwm_pkg" />
+         </top_modules>
+      </db_ref>
+   </db_ref_list>
+   <zoom_setting>
+      <ZoomStartTime time="4.238000 us"></ZoomStartTime>
+      <ZoomEndTime time="16.968001 us"></ZoomEndTime>
+      <Cursor1Time time="9.008000 us"></Cursor1Time>
+   </zoom_setting>
+   <column_width_setting>
+      <NameColumnWidth column_width="249"></NameColumnWidth>
+      <ValueColumnWidth column_width="79"></ValueColumnWidth>
+   </column_width_setting>
+   <WVObjectSize size="23" />
+   <wvobject fp_name="/pwm_enjoyer_tb/state" type="array">
+      <obj_property name="ElementShortName">state[1:8]</obj_property>
+      <obj_property name="ObjectShortName">state[1:8]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/pwm_enjoyer_tb/CLK_FAST_I" type="logic">
+      <obj_property name="ElementShortName">CLK_FAST_I</obj_property>
+      <obj_property name="ObjectShortName">CLK_FAST_I</obj_property>
+   </wvobject>
+   <wvobject fp_name="/pwm_enjoyer_tb/CLK_SLOW_I" type="logic">
+      <obj_property name="ElementShortName">CLK_SLOW_I</obj_property>
+      <obj_property name="ObjectShortName">CLK_SLOW_I</obj_property>
+   </wvobject>
+   <wvobject fp_name="/pwm_enjoyer_tb/RST_I" type="logic">
+      <obj_property name="ElementShortName">RST_I</obj_property>
+      <obj_property name="ObjectShortName">RST_I</obj_property>
+   </wvobject>
+   <wvobject fp_name="/pwm_enjoyer_tb/REG_DIRECCIONES_I" type="array">
+      <obj_property name="ElementShortName">REG_DIRECCIONES_I[31:0]</obj_property>
+      <obj_property name="ObjectShortName">REG_DIRECCIONES_I[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/pwm_enjoyer_tb/REG_CONTROL_I" type="array">
+      <obj_property name="ElementShortName">REG_CONTROL_I[31:0]</obj_property>
+      <obj_property name="ObjectShortName">REG_CONTROL_I[31:0]</obj_property>
+      <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/pwm_enjoyer_tb/ACCESO_CONTROL_I" type="logic">
+      <obj_property name="ElementShortName">ACCESO_CONTROL_I</obj_property>
+      <obj_property name="ObjectShortName">ACCESO_CONTROL_I</obj_property>
+      <obj_property name="CustomSignalColor">#FFFF00</obj_property>
+      <obj_property name="UseCustomSignalColor">true</obj_property>
+   </wvobject>
+   <wvobject fp_name="/pwm_enjoyer_tb/pwm_enjoyer_i/control_unit_i/s_control_pulso" type="array">
+      <obj_property name="ElementShortName">s_control_pulso[31:0]</obj_property>
+      <obj_property name="ObjectShortName">s_control_pulso[31:0]</obj_property>
+      <obj_property name="CustomSignalColor">#008080</obj_property>
+      <obj_property name="UseCustomSignalColor">true</obj_property>
+   </wvobject>
+   <wvobject fp_name="/pwm_enjoyer_tb/pwm_enjoyer_i/control_unit_i/s_end_cfg_pulso" type="logic">
+      <obj_property name="ElementShortName">s_end_cfg_pulso</obj_property>
+      <obj_property name="ObjectShortName">s_end_cfg_pulso</obj_property>
+      <obj_property name="CustomSignalColor">#00FFFF</obj_property>
+      <obj_property name="UseCustomSignalColor">true</obj_property>
+   </wvobject>
+   <wvobject fp_name="/pwm_enjoyer_tb/REG_WR_DATA_I" type="array">
+      <obj_property name="ElementShortName">REG_WR_DATA_I[31:0]</obj_property>
+      <obj_property name="ObjectShortName">REG_WR_DATA_I[31:0]</obj_property>
+      <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/pwm_enjoyer_tb/REG_WR_DATA_VALID_I" type="array">
+      <obj_property name="ElementShortName">REG_WR_DATA_VALID_I[31:0]</obj_property>
+      <obj_property name="ObjectShortName">REG_WR_DATA_VALID_I[31:0]</obj_property>
+      <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/pwm_enjoyer_tb/REG_N_ADDR_I" type="array">
+      <obj_property name="ElementShortName">REG_N_ADDR_I[31:0]</obj_property>
+      <obj_property name="ObjectShortName">REG_N_ADDR_I[31:0]</obj_property>
+      <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/pwm_enjoyer_tb/REG_INIT_POL_I" type="array">
+      <obj_property name="ElementShortName">REG_INIT_POL_I[31:0]</obj_property>
+      <obj_property name="ObjectShortName">REG_INIT_POL_I[31:0]</obj_property>
+      <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/pwm_enjoyer_tb/pwm_enjoyer_i/control_unit_i/r_state" type="other">
+      <obj_property name="ElementShortName">r_state</obj_property>
+      <obj_property name="ObjectShortName">r_state</obj_property>
+      <obj_property name="CustomSignalColor">#00FFFF</obj_property>
+      <obj_property name="UseCustomSignalColor">true</obj_property>
+   </wvobject>
+   <wvobject fp_name="/pwm_enjoyer_tb/REG_ERRORES_CFG_O" type="array">
+      <obj_property name="ElementShortName">REG_ERRORES_CFG_O[31:0]</obj_property>
+      <obj_property name="ObjectShortName">REG_ERRORES_CFG_O[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/pwm_enjoyer_tb/REG_STATUS_01_16_O" type="array">
+      <obj_property name="ElementShortName">REG_STATUS_01_16_O[31:0]</obj_property>
+      <obj_property name="ObjectShortName">REG_STATUS_01_16_O[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/pwm_enjoyer_tb/REG_STATUS_17_32_O" type="array">
+      <obj_property name="ElementShortName">REG_STATUS_17_32_O[31:0]</obj_property>
+      <obj_property name="ObjectShortName">REG_STATUS_17_32_O[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/pwm_enjoyer_tb/REG_ERR_CFG_BLOQ_O" type="array">
+      <obj_property name="ElementShortName">REG_ERR_CFG_BLOQ_O[31:0]</obj_property>
+      <obj_property name="ObjectShortName">REG_ERR_CFG_BLOQ_O[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/pwm_enjoyer_tb/DBG_STATUS_O" type="array">
+      <obj_property name="ElementShortName">DBG_STATUS_O[1:0]</obj_property>
+      <obj_property name="ObjectShortName">DBG_STATUS_O[1:0]</obj_property>
+      <obj_property name="CustomSignalColor">#008080</obj_property>
+      <obj_property name="UseCustomSignalColor">true</obj_property>
+   </wvobject>
+   <wvobject fp_name="/pwm_enjoyer_tb/PWM_O[0]" type="logic">
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="ElementShortName">[0]</obj_property>
+      <obj_property name="ObjectShortName">[0]</obj_property>
+      <obj_property name="label">PWM_0</obj_property>
+   </wvobject>
+   <wvobject fp_name="/pwm_enjoyer_tb/PWM_O[1]" type="logic">
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="ElementShortName">[1]</obj_property>
+      <obj_property name="ObjectShortName">[1]</obj_property>
+      <obj_property name="label">PWM_1</obj_property>
+   </wvobject>
+   <wvobject fp_name="/pwm_enjoyer_tb/PWM_O[2]" type="logic">
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="ElementShortName">[2]</obj_property>
+      <obj_property name="ObjectShortName">[2]</obj_property>
+      <obj_property name="label">PWM_2</obj_property>
+   </wvobject>
+   <wvobject fp_name="/pwm_enjoyer_tb/PWM_O[3]" type="logic">
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="ElementShortName">[3]</obj_property>
+      <obj_property name="ObjectShortName">[3]</obj_property>
+      <obj_property name="label">PWM_3</obj_property>
+   </wvobject>
+</wave_config>

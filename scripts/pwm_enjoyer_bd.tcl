@@ -43,6 +43,13 @@ if { [string first $scripts_vivado_version $current_vivado_version] == -1 } {
 # To test this script, run the following commands from Vivado Tcl console:
 # source pwm_enjoyer_bd_script.tcl
 
+
+# The design that will be created by this Tcl script contains the following 
+# module references:
+# pwm_enjoyer_axi, status_leds_16
+
+# Please add the sources of those modules before sourcing this Tcl script.
+
 # If there is no project opened, this script will create a
 # project, but make sure you do not have an existing project
 # <./myproj/project_1.xpr> in the current working folder.
@@ -130,12 +137,9 @@ set bCheckIPsPassed 1
 set bCheckIPs 1
 if { $bCheckIPs == 1 } {
    set list_check_ips "\ 
-indra.es:user:pwm_enjoyer_axi:1.0\
-indra.es:user:rgb_ctrlr:1.0\
-xilinx.com:ip:xlconcat:2.1\
 xilinx.com:ip:processing_system7:5.5\
-xilinx.com:ip:proc_sys_reset:5.0\
 xilinx.com:ip:smartconnect:1.0\
+xilinx.com:ip:proc_sys_reset:5.0\
 "
 
    set list_ips_missing ""
@@ -155,6 +159,32 @@ xilinx.com:ip:smartconnect:1.0\
 
 }
 
+##################################################################
+# CHECK Modules
+##################################################################
+set bCheckModules 1
+if { $bCheckModules == 1 } {
+   set list_check_mods "\ 
+pwm_enjoyer_axi\
+status_leds_16\
+"
+
+   set list_mods_missing ""
+   common::send_gid_msg -ssname BD::TCL -id 2020 -severity "INFO" "Checking if the following modules exist in the project's sources: $list_check_mods ."
+
+   foreach mod_vlnv $list_check_mods {
+      if { [can_resolve_reference $mod_vlnv] == 0 } {
+         lappend list_mods_missing $mod_vlnv
+      }
+   }
+
+   if { $list_mods_missing ne "" } {
+      catch {common::send_gid_msg -ssname BD::TCL -id 2021 -severity "ERROR" "The following module(s) are not found in the project: $list_mods_missing" }
+      common::send_gid_msg -ssname BD::TCL -id 2022 -severity "INFO" "Please add source files for the missing module(s) above."
+      set bCheckIPsPassed 0
+   }
+}
+
 if { $bCheckIPsPassed != 1 } {
   common::send_gid_msg -ssname BD::TCL -id 2023 -severity "WARNING" "Will not continue with creation of design due to the error(s) above."
   return 3
@@ -165,14 +195,16 @@ if { $bCheckIPsPassed != 1 } {
 ##################################################################
 
 
-# Hierarchical cell: PS
-proc create_hier_cell_PS { parentCell nameHier } {
+
+# Procedure to create entire design; Provide argument to make
+# procedure reusable. If parentCell is "", will use root.
+proc create_root_design { parentCell } {
 
   variable script_folder
+  variable design_name
 
-  if { $parentCell eq "" || $nameHier eq "" } {
-     catch {common::send_gid_msg -ssname BD::TCL -id 2092 -severity "ERROR" "create_hier_cell_PS() - Empty argument(s)!"}
-     return
+  if { $parentCell eq "" } {
+     set parentCell [get_bd_cells /]
   }
 
   # Get object for parentCell
@@ -195,21 +227,13 @@ proc create_hier_cell_PS { parentCell nameHier } {
   # Set parent object as current
   current_bd_instance $parentObj
 
-  # Create cell and set as current instance
-  set hier_obj [create_bd_cell -type hier $nameHier]
-  current_bd_instance $hier_obj
 
-  # Create interface pins
-  create_bd_intf_pin -mode Master -vlnv xilinx.com:interface:ddrx_rtl:1.0 DDR
+  # Create interface ports
 
-  create_bd_intf_pin -mode Master -vlnv xilinx.com:display_processing_system7:fixedio_rtl:1.0 FIXED_IO
-
-  create_bd_intf_pin -mode Master -vlnv xilinx.com:interface:aximm_rtl:1.0 M00_AXI
-
-
-  # Create pins
-  create_bd_pin -dir O -type clk FCLK_CLK0
-  create_bd_pin -dir O -from 0 -to 0 -type rst aresetn
+  # Create ports
+  set PWMS [ create_bd_port -dir O -from 31 -to 0 PWMS ]
+  set LEDS [ create_bd_port -dir O -from 3 -to 0 LEDS ]
+  set SWITCHES [ create_bd_port -dir I -from 1 -to 0 SWITCHES ]
 
   # Create instance: processing_system7_0, and set properties
   set processing_system7_0 [ create_bd_cell -type ip -vlnv xilinx.com:ip:processing_system7:5.5 processing_system7_0 ]
@@ -221,8 +245,8 @@ proc create_hier_cell_PS { parentCell nameHier } {
     CONFIG.PCW_ACT_DCI_PERIPHERAL_FREQMHZ {10.096154} \
     CONFIG.PCW_ACT_ENET0_PERIPHERAL_FREQMHZ {125.000000} \
     CONFIG.PCW_ACT_ENET1_PERIPHERAL_FREQMHZ {10.000000} \
-    CONFIG.PCW_ACT_FPGA0_PERIPHERAL_FREQMHZ {125.000000} \
-    CONFIG.PCW_ACT_FPGA1_PERIPHERAL_FREQMHZ {10.000000} \
+    CONFIG.PCW_ACT_FPGA0_PERIPHERAL_FREQMHZ {50.000000} \
+    CONFIG.PCW_ACT_FPGA1_PERIPHERAL_FREQMHZ {200.000000} \
     CONFIG.PCW_ACT_FPGA2_PERIPHERAL_FREQMHZ {10.000000} \
     CONFIG.PCW_ACT_FPGA3_PERIPHERAL_FREQMHZ {10.000000} \
     CONFIG.PCW_ACT_I2C_PERIPHERAL_FREQMHZ {50} \
@@ -246,13 +270,11 @@ proc create_hier_cell_PS { parentCell nameHier } {
     CONFIG.PCW_APU_CLK_RATIO_ENABLE {6:2:1} \
     CONFIG.PCW_APU_PERIPHERAL_FREQMHZ {650} \
     CONFIG.PCW_CAN0_PERIPHERAL_CLKSRC {External} \
-    CONFIG.PCW_CAN0_PERIPHERAL_ENABLE {0} \
     CONFIG.PCW_CAN1_PERIPHERAL_CLKSRC {External} \
-    CONFIG.PCW_CAN1_PERIPHERAL_ENABLE {0} \
     CONFIG.PCW_CAN_PERIPHERAL_CLKSRC {IO PLL} \
     CONFIG.PCW_CAN_PERIPHERAL_VALID {0} \
-    CONFIG.PCW_CLK0_FREQ {125000000} \
-    CONFIG.PCW_CLK1_FREQ {10000000} \
+    CONFIG.PCW_CLK0_FREQ {50000000} \
+    CONFIG.PCW_CLK1_FREQ {200000000} \
     CONFIG.PCW_CLK2_FREQ {10000000} \
     CONFIG.PCW_CLK3_FREQ {10000000} \
     CONFIG.PCW_CPU_CPU_6X4X_MAX_RANGE {667} \
@@ -285,7 +307,7 @@ proc create_hier_cell_PS { parentCell nameHier } {
     CONFIG.PCW_EN_CAN0 {0} \
     CONFIG.PCW_EN_CAN1 {0} \
     CONFIG.PCW_EN_CLK0_PORT {1} \
-    CONFIG.PCW_EN_CLK1_PORT {0} \
+    CONFIG.PCW_EN_CLK1_PORT {1} \
     CONFIG.PCW_EN_CLK2_PORT {0} \
     CONFIG.PCW_EN_CLK3_PORT {0} \
     CONFIG.PCW_EN_CLKTRIG0_PORT {0} \
@@ -351,25 +373,19 @@ proc create_hier_cell_PS { parentCell nameHier } {
     CONFIG.PCW_FCLK2_PERIPHERAL_CLKSRC {IO PLL} \
     CONFIG.PCW_FCLK3_PERIPHERAL_CLKSRC {IO PLL} \
     CONFIG.PCW_FCLK_CLK0_BUF {TRUE} \
-    CONFIG.PCW_FPGA0_PERIPHERAL_FREQMHZ {125} \
-    CONFIG.PCW_FPGA1_PERIPHERAL_FREQMHZ {50} \
+    CONFIG.PCW_FCLK_CLK1_BUF {FALSE} \
+    CONFIG.PCW_FPGA0_PERIPHERAL_FREQMHZ {50} \
+    CONFIG.PCW_FPGA1_PERIPHERAL_FREQMHZ {200} \
     CONFIG.PCW_FPGA2_PERIPHERAL_FREQMHZ {50} \
     CONFIG.PCW_FPGA3_PERIPHERAL_FREQMHZ {50} \
     CONFIG.PCW_FPGA_FCLK0_ENABLE {1} \
-    CONFIG.PCW_GP0_EN_MODIFIABLE_TXN {1} \
-    CONFIG.PCW_GP0_NUM_READ_THREADS {4} \
-    CONFIG.PCW_GP0_NUM_WRITE_THREADS {4} \
-    CONFIG.PCW_GP1_EN_MODIFIABLE_TXN {1} \
-    CONFIG.PCW_GP1_NUM_READ_THREADS {4} \
-    CONFIG.PCW_GP1_NUM_WRITE_THREADS {4} \
+    CONFIG.PCW_FPGA_FCLK1_ENABLE {1} \
     CONFIG.PCW_GPIO_BASEADDR {0xE000A000} \
     CONFIG.PCW_GPIO_EMIO_GPIO_ENABLE {0} \
     CONFIG.PCW_GPIO_HIGHADDR {0xE000AFFF} \
     CONFIG.PCW_GPIO_MIO_GPIO_ENABLE {1} \
     CONFIG.PCW_GPIO_MIO_GPIO_IO {MIO} \
     CONFIG.PCW_GPIO_PERIPHERAL_ENABLE {0} \
-    CONFIG.PCW_I2C0_PERIPHERAL_ENABLE {0} \
-    CONFIG.PCW_I2C1_PERIPHERAL_ENABLE {0} \
     CONFIG.PCW_I2C_RESET_ENABLE {1} \
     CONFIG.PCW_I2C_RESET_POLARITY {Active Low} \
     CONFIG.PCW_IMPORT_BOARD_PRESET {None} \
@@ -586,8 +602,7 @@ proc create_hier_cell_PS { parentCell nameHier } {
     CONFIG.PCW_PACKAGE_NAME {clg400} \
     CONFIG.PCW_PCAP_PERIPHERAL_CLKSRC {IO PLL} \
     CONFIG.PCW_PCAP_PERIPHERAL_FREQMHZ {200} \
-    CONFIG.PCW_PERIPHERAL_BOARD_PRESET {None} \
-    CONFIG.PCW_PJTAG_PERIPHERAL_ENABLE {0} \
+    CONFIG.PCW_PERIPHERAL_BOARD_PRESET {part0} \
     CONFIG.PCW_PLL_BYPASSMODE_ENABLE {0} \
     CONFIG.PCW_PRESET_BANK0_VOLTAGE {LVCMOS 3.3V} \
     CONFIG.PCW_PRESET_BANK1_VOLTAGE {LVCMOS 1.8V} \
@@ -630,22 +645,18 @@ proc create_hier_cell_PS { parentCell nameHier } {
     CONFIG.PCW_SPI_PERIPHERAL_CLKSRC {IO PLL} \
     CONFIG.PCW_SPI_PERIPHERAL_VALID {0} \
     CONFIG.PCW_TPIU_PERIPHERAL_CLKSRC {External} \
-    CONFIG.PCW_TRACE_INTERNAL_WIDTH {2} \
-    CONFIG.PCW_TRACE_PERIPHERAL_ENABLE {0} \
     CONFIG.PCW_TTC0_CLK0_PERIPHERAL_CLKSRC {CPU_1X} \
     CONFIG.PCW_TTC0_CLK0_PERIPHERAL_DIVISOR0 {1} \
     CONFIG.PCW_TTC0_CLK1_PERIPHERAL_CLKSRC {CPU_1X} \
     CONFIG.PCW_TTC0_CLK1_PERIPHERAL_DIVISOR0 {1} \
     CONFIG.PCW_TTC0_CLK2_PERIPHERAL_CLKSRC {CPU_1X} \
     CONFIG.PCW_TTC0_CLK2_PERIPHERAL_DIVISOR0 {1} \
-    CONFIG.PCW_TTC0_PERIPHERAL_ENABLE {0} \
     CONFIG.PCW_TTC1_CLK0_PERIPHERAL_CLKSRC {CPU_1X} \
     CONFIG.PCW_TTC1_CLK0_PERIPHERAL_DIVISOR0 {1} \
     CONFIG.PCW_TTC1_CLK1_PERIPHERAL_CLKSRC {CPU_1X} \
     CONFIG.PCW_TTC1_CLK1_PERIPHERAL_DIVISOR0 {1} \
     CONFIG.PCW_TTC1_CLK2_PERIPHERAL_CLKSRC {CPU_1X} \
     CONFIG.PCW_TTC1_CLK2_PERIPHERAL_DIVISOR0 {1} \
-    CONFIG.PCW_TTC1_PERIPHERAL_ENABLE {0} \
     CONFIG.PCW_UART0_BASEADDR {0xE0000000} \
     CONFIG.PCW_UART0_BAUD_RATE {115200} \
     CONFIG.PCW_UART0_GRP_FULL_ENABLE {0} \
@@ -756,197 +767,79 @@ proc create_hier_cell_PS { parentCell nameHier } {
     CONFIG.PCW_VALUE_SILVERSION {3} \
     CONFIG.PCW_WDT_PERIPHERAL_CLKSRC {CPU_1X} \
     CONFIG.PCW_WDT_PERIPHERAL_DIVISOR0 {1} \
-    CONFIG.PCW_WDT_PERIPHERAL_ENABLE {0} \
-    CONFIG.preset {None} \
   ] $processing_system7_0
 
 
-  # Create instance: rst_ps7_0_125M, and set properties
-  set rst_ps7_0_125M [ create_bd_cell -type ip -vlnv xilinx.com:ip:proc_sys_reset:5.0 rst_ps7_0_125M ]
-
+  # Create instance: PWM_ENJOYER_AXI, and set properties
+  set block_name pwm_enjoyer_axi
+  set block_cell_name PWM_ENJOYER_AXI
+  if { [catch {set PWM_ENJOYER_AXI [create_bd_cell -type module -reference $block_name $block_cell_name] } errmsg] } {
+     catch {common::send_gid_msg -ssname BD::TCL -id 2095 -severity "ERROR" "Unable to add referenced block <$block_name>. Please add the files for ${block_name}'s definition into the project."}
+     return 1
+   } elseif { $PWM_ENJOYER_AXI eq "" } {
+     catch {common::send_gid_msg -ssname BD::TCL -id 2096 -severity "ERROR" "Unable to referenced block <$block_name>. Please add the files for ${block_name}'s definition into the project."}
+     return 1
+   }
+   
+  # Genéricos expuestos del PWM_ENJOYER_AXI
+  set_property -dict [ list \
+	 CONFIG.G_DEBUG $::debug \
+    CONFIG.G_PWM_N {32} \
+    CONFIG.G_CHECK_CFG_ERR {true} \
+  ] $PWM_ENJOYER_AXI
+  
   # Create instance: axi_smc, and set properties
   set axi_smc [ create_bd_cell -type ip -vlnv xilinx.com:ip:smartconnect:1.0 axi_smc ]
-  set_property -dict [list \
-    CONFIG.NUM_CLKS {2} \
-    CONFIG.NUM_SI {1} \
-  ] $axi_smc
+  set_property CONFIG.NUM_SI {1} $axi_smc
 
 
+  # Create instance: rst_ps7_0_100M, and set properties
+  set rst_ps7_0_100M [ create_bd_cell -type ip -vlnv xilinx.com:ip:proc_sys_reset:5.0 rst_ps7_0_100M ]
+
+  # Create instance: status_leds_16_0, and set properties
+  set block_name status_leds_16
+  set block_cell_name status_leds_16_0
+  if { [catch {set status_leds_16_0 [create_bd_cell -type module -reference $block_name $block_cell_name] } errmsg] } {
+     catch {common::send_gid_msg -ssname BD::TCL -id 2095 -severity "ERROR" "Unable to add referenced block <$block_name>. Please add the files for ${block_name}'s definition into the project."}
+     return 1
+   } elseif { $status_leds_16_0 eq "" } {
+     catch {common::send_gid_msg -ssname BD::TCL -id 2096 -severity "ERROR" "Unable to referenced block <$block_name>. Please add the files for ${block_name}'s definition into the project."}
+     return 1
+   }
+
+  # Genéricos expuestos del status_leds_16_0
+  set_property -dict [ list \
+	 CONFIG.G_DEBUG $::debug \
+  ] $status_leds_16_0
+  
   # Create interface connections
-  connect_bd_intf_net -intf_net axi_smc_M00_AXI [get_bd_intf_pins M00_AXI] [get_bd_intf_pins axi_smc/M00_AXI]
-  connect_bd_intf_net -intf_net processing_system7_0_DDR [get_bd_intf_pins DDR] [get_bd_intf_pins processing_system7_0/DDR]
-  connect_bd_intf_net -intf_net processing_system7_0_FIXED_IO [get_bd_intf_pins FIXED_IO] [get_bd_intf_pins processing_system7_0/FIXED_IO]
+  connect_bd_intf_net -intf_net axi_smc_M00_AXI [get_bd_intf_pins axi_smc/M00_AXI] [get_bd_intf_pins PWM_ENJOYER_AXI/S_AXI]
   connect_bd_intf_net -intf_net processing_system7_0_M_AXI_GP0 [get_bd_intf_pins processing_system7_0/M_AXI_GP0] [get_bd_intf_pins axi_smc/S00_AXI]
 
   # Create port connections
-  connect_bd_net -net processing_system7_0_FCLK_CLK1  [get_bd_pins processing_system7_0/FCLK_CLK0] \
-  [get_bd_pins FCLK_CLK0] \
+  connect_bd_net -net PWM_ENJOYER_AXI_REG_STATUS_01_16_O  [get_bd_pins PWM_ENJOYER_AXI/REG_STATUS_01_16_O] \
+  [get_bd_pins status_leds_16_0/REG_STATUS_I]
+  connect_bd_net -net SWITCHES_I_0_1  [get_bd_ports SWITCHES] \
+  [get_bd_pins status_leds_16_0/SWITCHES_I]
+  connect_bd_net -net processing_system7_0_FCLK_CLK0  [get_bd_pins processing_system7_0/FCLK_CLK0] \
+  [get_bd_pins processing_system7_0/M_AXI_GP0_ACLK] \
   [get_bd_pins axi_smc/aclk] \
-  [get_bd_pins rst_ps7_0_125M/slowest_sync_clk] \
-  [get_bd_pins axi_smc/aclk1] \
-  [get_bd_pins processing_system7_0/M_AXI_GP0_ACLK]
+  [get_bd_pins rst_ps7_0_100M/slowest_sync_clk] \
+  [get_bd_pins PWM_ENJOYER_AXI/S_AXI_ACLK]
+  connect_bd_net -net processing_system7_0_FCLK_CLK1  [get_bd_pins processing_system7_0/FCLK_CLK1] \
+  [get_bd_pins PWM_ENJOYER_AXI/CLK_FAST_I]
   connect_bd_net -net processing_system7_0_FCLK_RESET0_N  [get_bd_pins processing_system7_0/FCLK_RESET0_N] \
-  [get_bd_pins rst_ps7_0_125M/ext_reset_in]
-  connect_bd_net -net rst_ps7_0_100M_peripheral_aresetn  [get_bd_pins rst_ps7_0_125M/peripheral_aresetn] \
-  [get_bd_pins aresetn] \
-  [get_bd_pins axi_smc/aresetn]
-
-  # Restore current instance
-  current_bd_instance $oldCurInst
-}
-
-# Hierarchical cell: RGB_LEDS
-proc create_hier_cell_RGB_LEDS { parentCell nameHier } {
-
-  variable script_folder
-
-  if { $parentCell eq "" || $nameHier eq "" } {
-     catch {common::send_gid_msg -ssname BD::TCL -id 2092 -severity "ERROR" "create_hier_cell_RGB_LEDS() - Empty argument(s)!"}
-     return
-  }
-
-  # Get object for parentCell
-  set parentObj [get_bd_cells $parentCell]
-  if { $parentObj == "" } {
-     catch {common::send_gid_msg -ssname BD::TCL -id 2090 -severity "ERROR" "Unable to find parent cell <$parentCell>!"}
-     return
-  }
-
-  # Make sure parentObj is hier blk
-  set parentType [get_property TYPE $parentObj]
-  if { $parentType ne "hier" } {
-     catch {common::send_gid_msg -ssname BD::TCL -id 2091 -severity "ERROR" "Parent <$parentObj> has TYPE = <$parentType>. Expected to be <hier>."}
-     return
-  }
-
-  # Save current instance; Restore later
-  set oldCurInst [current_bd_instance .]
-
-  # Set parent object as current
-  current_bd_instance $parentObj
-
-  # Create cell and set as current instance
-  set hier_obj [create_bd_cell -type hier $nameHier]
-  current_bd_instance $hier_obj
-
-  # Create interface pins
-
-  # Create pins
-  create_bd_pin -dir I CLK_I
-  create_bd_pin -dir I RST_I
-  create_bd_pin -dir O -from 2 -to 0 RGB_O
-  create_bd_pin -dir I -from 2 -to 0 CTRL_I
-
-  # Create instance: RGB_CTRLR, and set properties
-  set RGB_CTRLR [ create_bd_cell -type ip -vlnv indra.es:user:rgb_ctrlr:1.0 RGB_CTRLR ]
-  set_property CONFIG.G_RST_POL {0} $RGB_CTRLR
-
-
-  # Create instance: xlconcat_0, and set properties
-  set xlconcat_0 [ create_bd_cell -type ip -vlnv xilinx.com:ip:xlconcat:2.1 xlconcat_0 ]
-  set_property CONFIG.NUM_PORTS {3} $xlconcat_0
-
-
-  # Create port connections
-  connect_bd_net -net MODE_I_0_1  [get_bd_pins CTRL_I] \
-  [get_bd_pins RGB_CTRLR/MODE_I]
-  connect_bd_net -net RGB_CTRLR_BLUE_O  [get_bd_pins RGB_CTRLR/BLUE_O] \
-  [get_bd_pins xlconcat_0/In2]
-  connect_bd_net -net RGB_CTRLR_GREEN_O  [get_bd_pins RGB_CTRLR/GREEN_O] \
-  [get_bd_pins xlconcat_0/In1]
-  connect_bd_net -net RGB_CTRLR_RED_O  [get_bd_pins RGB_CTRLR/RED_O] \
-  [get_bd_pins xlconcat_0/In0]
-  connect_bd_net -net processing_system7_0_FCLK_CLK0  [get_bd_pins CLK_I] \
-  [get_bd_pins RGB_CTRLR/CLK_I]
-  connect_bd_net -net rst_ps7_0_125M_peripheral_aresetn  [get_bd_pins RST_I] \
-  [get_bd_pins RGB_CTRLR/RST_I]
-  connect_bd_net -net xlconcat_0_dout  [get_bd_pins xlconcat_0/dout] \
-  [get_bd_pins RGB_O]
-
-  # Restore current instance
-  current_bd_instance $oldCurInst
-}
-
-
-# Procedure to create entire design; Provide argument to make
-# procedure reusable. If parentCell is "", will use root.
-proc create_root_design { parentCell } {
-
-  variable script_folder
-  variable design_name
-
-  if { $parentCell eq "" } {
-     set parentCell [get_bd_cells /]
-  }
-
-  # Get object for parentCell
-  set parentObj [get_bd_cells $parentCell]
-  if { $parentObj == "" } {
-     catch {common::send_gid_msg -ssname BD::TCL -id 2090 -severity "ERROR" "Unable to find parent cell <$parentCell>!"}
-     return
-  }
-
-  # Make sure parentObj is hier blk
-  set parentType [get_property TYPE $parentObj]
-  if { $parentType ne "hier" } {
-     catch {common::send_gid_msg -ssname BD::TCL -id 2091 -severity "ERROR" "Parent <$parentObj> has TYPE = <$parentType>. Expected to be <hier>."}
-     return
-  }
-
-  # Save current instance; Restore later
-  set oldCurInst [current_bd_instance .]
-
-  # Set parent object as current
-  current_bd_instance $parentObj
-
-
-  # Create interface ports
-  set DDR [ create_bd_intf_port -mode Master -vlnv xilinx.com:interface:ddrx_rtl:1.0 DDR ]
-
-  set FIXED_IO [ create_bd_intf_port -mode Master -vlnv xilinx.com:display_processing_system7:fixedio_rtl:1.0 FIXED_IO ]
-
-
-  # Create ports
-  set PWMS [ create_bd_port -dir O -from 31 -to 0 PWMS ]
-  set RGB_1 [ create_bd_port -dir O -from 2 -to 0 -type data RGB_1 ]
-  set RGB_2 [ create_bd_port -dir O -from 2 -to 0 -type data RGB_2 ]
-
-  # Create instance: RGB_LEDS
-  create_hier_cell_RGB_LEDS [current_bd_instance .] RGB_LEDS
-
-  # Create instance: PWM_ENJOYER, and set properties
-  set PWM_ENJOYER [ create_bd_cell -type ip -vlnv indra.es:user:pwm_enjoyer_axi:1.0 PWM_ENJOYER ]
-  set_property -dict [list \
-    CONFIG.G_EN_REDUNDANCY {0} \
-    CONFIG.G_PWM_N {32} \
-  ] $PWM_ENJOYER
-
-
-  # Create instance: PS
-  create_hier_cell_PS [current_bd_instance .] PS
-
-  # Create interface connections
-  connect_bd_intf_net -intf_net axi_smc_M00_AXI [get_bd_intf_pins PS/M00_AXI] [get_bd_intf_pins PWM_ENJOYER/S_AXI]
-  connect_bd_intf_net -intf_net processing_system7_0_DDR [get_bd_intf_ports DDR] [get_bd_intf_pins PS/DDR]
-  connect_bd_intf_net -intf_net processing_system7_0_FIXED_IO [get_bd_intf_ports FIXED_IO] [get_bd_intf_pins PS/FIXED_IO]
-
-  # Create port connections
-  connect_bd_net -net PWM_ENJOYER_STATUS_O  [get_bd_pins PWM_ENJOYER/STATUS_O] \
-  [get_bd_pins RGB_LEDS/CTRL_I]
-  connect_bd_net -net processing_system7_0_FCLK_CLK1  [get_bd_pins PS/FCLK_CLK0] \
-  [get_bd_pins RGB_LEDS/CLK_I] \
-  [get_bd_pins PWM_ENJOYER/S_AXI_ACLK]
-  connect_bd_net -net pwm_enjoyer_axi_0_PWMS_O  [get_bd_pins PWM_ENJOYER/PWMS_O] \
+  [get_bd_pins rst_ps7_0_100M/ext_reset_in]
+  connect_bd_net -net pwm_enjoyer_axi_0_PWM_O  [get_bd_pins PWM_ENJOYER_AXI/PWM_O] \
   [get_bd_ports PWMS]
-  connect_bd_net -net rst_ps7_0_100M_peripheral_aresetn  [get_bd_pins PS/aresetn] \
-  [get_bd_pins RGB_LEDS/RST_I] \
-  [get_bd_pins PWM_ENJOYER/S_AXI_ARESETN]
-  connect_bd_net -net xlconcat_0_dout  [get_bd_pins RGB_LEDS/RGB_O] \
-  [get_bd_ports RGB_1] \
-  [get_bd_ports RGB_2]
+  connect_bd_net -net rst_ps7_0_100M_peripheral_aresetn  [get_bd_pins rst_ps7_0_100M/peripheral_aresetn] \
+  [get_bd_pins axi_smc/aresetn] \
+  [get_bd_pins PWM_ENJOYER_AXI/S_AXI_ARESETN]
+  connect_bd_net -net status_leds_16_0_LEDS_O  [get_bd_pins status_leds_16_0/LEDS_O] \
+  [get_bd_ports LEDS]
 
   # Create address segments
-  assign_bd_address -offset 0x40000000 -range 0x00001000 -target_address_space [get_bd_addr_spaces PS/processing_system7_0/Data] [get_bd_addr_segs PWM_ENJOYER/S_AXI/reg0] -force
+  assign_bd_address -offset 0x40000000 -range 0x00001000 -with_name SEG_pwm_enjoyer_axi_0_reg0 -target_address_space [get_bd_addr_spaces processing_system7_0/Data] [get_bd_addr_segs PWM_ENJOYER_AXI/S_AXI/reg0] -force
 
 
   # Restore current instance

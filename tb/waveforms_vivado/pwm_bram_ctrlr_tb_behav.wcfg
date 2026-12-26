@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wave_config>
+   <wave_state>
+   </wave_state>
+   <db_ref_list>
+      <db_ref path="pwm_bram_ctrlr_tb_behav.wdb" id="1">
+         <top_modules>
+            <top_module name="glbl" />
+            <top_module name="pwm_bram_ctrlr_tb" />
+            <top_module name="pwm_pkg" />
+         </top_modules>
+      </db_ref>
+   </db_ref_list>
+   <zoom_setting>
+      <ZoomStartTime time="0.000 ns"></ZoomStartTime>
+      <ZoomEndTime time="3,448.001 ns"></ZoomEndTime>
+      <Cursor1Time time="616.530 ns"></Cursor1Time>
+   </zoom_setting>
+   <column_width_setting>
+      <NameColumnWidth column_width="143"></NameColumnWidth>
+      <ValueColumnWidth column_width="58"></ValueColumnWidth>
+   </column_width_setting>
+   <WVObjectSize size="18" />
+   <wvobject fp_name="/pwm_bram_ctrlr_tb/G_VARIOS_CLKS" type="other">
+      <obj_property name="ElementShortName">G_VARIOS_CLKS</obj_property>
+      <obj_property name="ObjectShortName">G_VARIOS_CLKS</obj_property>
+   </wvobject>
+   <wvobject fp_name="/pwm_bram_ctrlr_tb/state" type="array">
+      <obj_property name="ElementShortName">state[1:8]</obj_property>
+      <obj_property name="ObjectShortName">state[1:8]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/pwm_bram_ctrlr_tb/CLK_WR_I" type="logic">
+      <obj_property name="ElementShortName">CLK_WR_I</obj_property>
+      <obj_property name="ObjectShortName">CLK_WR_I</obj_property>
+   </wvobject>
+   <wvobject fp_name="/pwm_bram_ctrlr_tb/CLK_RD_I" type="logic">
+      <obj_property name="ElementShortName">CLK_RD_I</obj_property>
+      <obj_property name="ObjectShortName">CLK_RD_I</obj_property>
+   </wvobject>
+   <wvobject fp_name="/pwm_bram_ctrlr_tb/RST_I" type="logic">
+      <obj_property name="ElementShortName">RST_I</obj_property>
+      <obj_property name="ObjectShortName">RST_I</obj_property>
+   </wvobject>
+   <wvobject fp_name="/pwm_bram_ctrlr_tb/EN_I" type="logic">
+      <obj_property name="ElementShortName">EN_I</obj_property>
+      <obj_property name="ObjectShortName">EN_I</obj_property>
+   </wvobject>
+   <wvobject fp_name="/pwm_bram_ctrlr_tb/EN_WR_I" type="logic">
+      <obj_property name="ElementShortName">EN_WR_I</obj_property>
+      <obj_property name="ObjectShortName">EN_WR_I</obj_property>
+   </wvobject>
+   <wvobject fp_name="/pwm_bram_ctrlr_tb/ADDR_WR_I" type="array">
+      <obj_property name="ElementShortName">ADDR_WR_I[6:0]</obj_property>
+      <obj_property name="ObjectShortName">ADDR_WR_I[6:0]</obj_property>
+      <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/pwm_bram_ctrlr_tb/DATA_WR_I" type="array">
+      <obj_property name="ElementShortName">DATA_WR_I[24:0]</obj_property>
+      <obj_property name="ObjectShortName">DATA_WR_I[24:0]</obj_property>
+      <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/pwm_bram_ctrlr_tb/SEL_PORT_WR_I" type="logic">
+      <obj_property name="ElementShortName">SEL_PORT_WR_I</obj_property>
+      <obj_property name="ObjectShortName">SEL_PORT_WR_I</obj_property>
+   </wvobject>
+   <wvobject fp_name="/pwm_bram_ctrlr_tb/s_wr_ready_slow" type="logic">
+      <obj_property name="ElementShortName">s_wr_ready_slow</obj_property>
+      <obj_property name="ObjectShortName">s_wr_ready_slow</obj_property>
+   </wvobject>
+   <wvobject fp_name="/pwm_bram_ctrlr_tb/s_wr_ready" type="logic">
+      <obj_property name="ElementShortName">s_wr_ready</obj_property>
+      <obj_property name="ObjectShortName">s_wr_ready</obj_property>
+      <obj_property name="CustomSignalColor">#00FFFF</obj_property>
+      <obj_property name="UseCustomSignalColor">true</obj_property>
+   </wvobject>
+   <wvobject fp_name="/pwm_bram_ctrlr_tb/s_init" type="logic">
+      <obj_property name="ElementShortName">s_init</obj_property>
+      <obj_property name="ObjectShortName">s_init</obj_property>
+      <obj_property name="CustomSignalColor">#00FFFF</obj_property>
+      <obj_property name="UseCustomSignalColor">true</obj_property>
+   </wvobject>
+   <wvobject fp_name="/pwm_bram_ctrlr_tb/s_change_config" type="logic">
+      <obj_property name="ElementShortName">s_change_config</obj_property>
+      <obj_property name="ObjectShortName">s_change_config</obj_property>
+      <obj_property name="CustomSignalColor">#00FFFF</obj_property>
+      <obj_property name="UseCustomSignalColor">true</obj_property>
+   </wvobject>
+   <wvobject fp_name="/pwm_bram_ctrlr_tb/s_rd_ready" type="logic">
+      <obj_property name="ElementShortName">s_rd_ready</obj_property>
+      <obj_property name="ObjectShortName">s_rd_ready</obj_property>
+      <obj_property name="CustomSignalColor">#00FFFF</obj_property>
+      <obj_property name="UseCustomSignalColor">true</obj_property>
+   </wvobject>
+   <wvobject fp_name="/pwm_bram_ctrlr_tb/s_cnt" type="other">
+      <obj_property name="ElementShortName">s_cnt</obj_property>
+      <obj_property name="ObjectShortName">s_cnt</obj_property>
+      <obj_property name="CustomSignalColor">#FFFF00</obj_property>
+      <obj_property name="UseCustomSignalColor">true</obj_property>
+   </wvobject>
+   <wvobject fp_name="/pwm_bram_ctrlr_tb/ADDR_RD_I" type="array">
+      <obj_property name="ElementShortName">ADDR_RD_I[6:0]</obj_property>
+      <obj_property name="ObjectShortName">ADDR_RD_I[6:0]</obj_property>
+      <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/pwm_bram_ctrlr_tb/VAL_O" type="array">
+      <obj_property name="ElementShortName">VAL_O[24:0]</obj_property>
+      <obj_property name="ObjectShortName">VAL_O[24:0]</obj_property>
+      <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+   </wvobject>
+</wave_config>

@@ -1,0 +1,228 @@
+Private Sub Workbook_AfterSave(ByVal Success As Boolean)
+    If Success Then GenerarMapaRegistros
+End Sub
+
+Private Sub GenerarMapaRegistros()
+    Const ANCHO_TAB As Long = 4        ' Ancho de tabulacion de tu editor
+    Const REG_BITS As String = "REG_CONTROL"   ' Registro cuyos bits se exportan
+    Dim ws As Worksheet
+    Dim ultimaFila As Long, i As Long, k As Long, maxLen As Long
+    Dim nombre As String, direccion As String
+    Dim ruta As String
+    Dim vhd As String, hdr As String, pyt As String, sv As String
+    Dim nombreExcel As String, fechaHora As String
+    Dim bNom() As String, bVal() As String, nBits As Long
+    Dim valSV As String
+
+    Set ws = Me.Worksheets(1)
+    ruta = Me.Path & Application.PathSeparator
+    ultimaFila = ws.Cells(ws.Rows.Count, "A").End(xlUp).Row
+
+    nombreExcel = Left(Me.Name, InStrRev(Me.Name, ".") - 1) & ".xlsx"
+    fechaHora = Format(Now, "dd.mm.yyyy hh:nn:ss")
+
+    ' Bits del registro seleccionado
+    nBits = ObtenerBits(ws, REG_BITS, bNom, bVal)
+
+    ' Nombre mas largo (registros y bits), para alinear
+    For i = 2 To ultimaFila
+        nombre = Trim(CStr(ws.Cells(i, "A").Value))
+        direccion = Trim(CStr(ws.Cells(i, "B").Value))
+        If nombre <> "" And direccion <> "" Then
+            If Len(nombre) > maxLen Then maxLen = Len(nombre)
+        End If
+    Next i
+    For k = 1 To nBits
+        If Len(bNom(k)) > maxLen Then maxLen = Len(bNom(k))
+    Next k
+
+    vhd = "-- Mapa de registros autogenerado desde " & nombreExcel & vbCrLf & _
+          "-- Autor: Alejandro Martínez Salgado" & vbCrLf & _
+          "-- Última modificación: " & fechaHora & vbCrLf & vbCrLf & _
+          "library ieee;" & vbCrLf & _
+          "use ieee.std_logic_1164.all;" & vbCrLf & vbCrLf & _
+          "package mapa_reg_pkg is" & vbCrLf & vbCrLf
+
+    hdr = "/*" & vbCrLf & _
+          " * Mapa de registros autogenerado desde " & nombreExcel & vbCrLf & _
+          " * Autor: Alejandro Martínez Salgado" & vbCrLf & _
+          " * Última modificación: " & fechaHora & vbCrLf & _
+          " */" & vbCrLf & vbCrLf & _
+          "#ifndef MAPA_REG_H" & vbCrLf & _
+          "#define MAPA_REG_H" & vbCrLf & vbCrLf
+
+    pyt = "# Mapa de registros autogenerado desde " & nombreExcel & vbCrLf & _
+          "# Autor: Alejandro Martínez Salgado" & vbCrLf & _
+          "# Última modificación: " & fechaHora & vbCrLf & vbCrLf
+
+    sv = "// Mapa de registros autogenerado desde " & nombreExcel & vbCrLf & _
+         "// Autor: Alejandro Martínez Salgado" & vbCrLf & _
+         "// Última modificación: " & fechaHora & vbCrLf & vbCrLf & _
+         "package mapa_reg_pkg;" & vbCrLf & vbCrLf
+         
+    vhd = vhd & vbTab & "-- Registros" & vbCrLf
+    hdr = hdr & "/* Registros */" & vbCrLf
+    pyt = pyt & "# Registros" & vbCrLf
+    sv = sv & vbTab & "// Registros" & vbCrLf
+
+    ' ---- Registros ----
+    For i = 2 To ultimaFila
+        nombre = Trim(CStr(ws.Cells(i, "A").Value))
+        direccion = Trim(CStr(ws.Cells(i, "B").Value))
+
+        If nombre <> "" And direccion <> "" Then
+            vhd = vhd & vbTab & "constant C_" & nombre & _
+                  Tabs(11 + Len(nombre), 11 + maxLen, ANCHO_TAB) & _
+                  ": std_logic_vector(31 downto 0) := x""" & direccion & """;" & vbCrLf
+                  
+            sv = sv & vbTab & "parameter bit [31:0] " & nombre & _
+                 Tabs(21 + Len(nombre), 21 + maxLen, ANCHO_TAB) & _
+                 "= 32'h" & direccion & ";" & vbCrLf
+                  
+                If i = 2 Then
+                    Base_addr = nombre
+                    hdr = hdr & "#define " & nombre & _
+                          Tabs(8 + Len(nombre), 8 + maxLen, ANCHO_TAB) & _
+                          "0x" & Replace(direccion, "_", "") & vbCrLf
+                          
+                    pyt = pyt & nombre & _
+                          Tabs(Len(nombre), maxLen, ANCHO_TAB) & _
+                          "= 0x" & Replace(direccion, "_", "") & vbCrLf
+                Else
+                
+                    hdr = hdr & "#define " & nombre & _
+                          Tabs(8 + Len(nombre), 8 + maxLen, ANCHO_TAB) & _
+                          "(" & Base_addr & " + " & _
+                          "0x" & Replace(direccion, "_", "") & ")" & vbCrLf
+                          
+                    pyt = pyt & nombre & _
+                          Tabs(Len(nombre), maxLen, ANCHO_TAB) & _
+                          "= (" & Base_addr & " + " & _
+                          "0x" & Replace(direccion, "_", "") & ")" & vbCrLf
+                End If
+                          
+
+            
+
+            
+        End If
+    Next i
+
+    ' ---- Bits del registro ----
+    If nBits > 0 Then
+        vhd = vhd & vbCrLf & vbTab & "-- Bits de " & REG_BITS & vbCrLf
+        hdr = hdr & vbCrLf & "/* Bits de " & REG_BITS & " */" & vbCrLf
+        pyt = pyt & vbCrLf & "# Bits de " & REG_BITS & vbCrLf
+        sv = sv & vbCrLf & vbTab & "// Bits de " & REG_BITS & vbCrLf
+
+        For k = 1 To nBits
+            valSV = Left(bVal(k), 4) & "_" & Right(bVal(k), 4)
+
+            vhd = vhd & vbTab & "constant C_" & bNom(k) & _
+                  Tabs(11 + Len(bNom(k)), 11 + maxLen, ANCHO_TAB) & _
+                  ": std_logic_vector(31 downto 0) := x""" & valSV & """;" & vbCrLf
+
+            hdr = hdr & "#define " & bNom(k) & _
+                  Tabs(8 + Len(bNom(k)), 8 + maxLen, ANCHO_TAB) & _
+                  "0x" & bVal(k) & vbCrLf
+
+            pyt = pyt & bNom(k) & _
+                  Tabs(Len(bNom(k)), maxLen, ANCHO_TAB) & _
+                  "= 0x" & bVal(k) & vbCrLf
+
+            sv = sv & vbTab & "parameter bit [31:0] " & bNom(k) & _
+                 Tabs(21 + Len(bNom(k)), 21 + maxLen, ANCHO_TAB) & _
+                 "= 32'h" & valSV & ";" & vbCrLf
+        Next k
+    End If
+
+    vhd = vhd & vbCrLf & "end package mapa_reg_pkg;" & vbCrLf
+    hdr = hdr & vbCrLf & "#endif /* MAPA_REG_H */" & vbCrLf
+    pyt = pyt & vbCrLf
+    sv = sv & vbCrLf & "endpackage : mapa_reg_pkg" & vbCrLf
+
+    EscribirFichero ruta & "mapa_reg_pkg.vhd", vhd
+    EscribirFichero ruta & "mapa_reg.h", hdr
+    EscribirFichero ruta & "mapa_reg.py", pyt
+    EscribirFichero ruta & "mapa_reg_pkg.sv", sv
+End Sub
+
+' Devuelve en nombres() y valores() los bits (nombre y mascara en hex de 8 digitos)
+' del registro 'regNombre'. Devuelve el numero de bits encontrados.
+Private Function ObtenerBits(ByVal ws As Worksheet, ByVal regNombre As String, _
+                             ByRef nombres() As String, ByRef valores() As String) As Long
+    Dim ultima As Long, i As Long, filaIni As Long, n As Long
+    Dim bits As String, nom As String, p As Long
+    Dim hi As Long, lo As Long
+
+    ultima = ws.UsedRange.Row + ws.UsedRange.Rows.Count - 1
+
+    For i = 2 To ultima
+        If Trim(CStr(ws.Cells(i, "A").Value)) = regNombre Then filaIni = i: Exit For
+    Next i
+    If filaIni = 0 Then Exit Function
+
+    i = filaIni
+    Do
+        bits = Trim(CStr(ws.Cells(i, "D").Value))
+        nom = Trim(CStr(ws.Cells(i, "E").Value))
+
+        If nom <> "" And UCase(nom) <> "RSV" And bits <> "" Then
+            p = InStr(bits, ":")
+            If p > 0 Then
+                hi = Val(Left(bits, p - 1))
+                lo = Val(Mid(bits, p + 1))
+            Else
+                hi = Val(bits)
+                lo = hi
+            End If
+            If IsNumeric(Left(bits, 1)) And hi >= lo And hi <= 31 Then
+                n = n + 1
+                ReDim Preserve nombres(1 To n)
+                ReDim Preserve valores(1 To n)
+                nombres(n) = nom
+                valores(n) = Hex32(2 ^ (hi + 1) - 2 ^ lo)
+            End If
+        End If
+
+        i = i + 1
+    Loop While i <= ultima And Trim(CStr(ws.Cells(i, "A").Value)) = ""
+
+    ObtenerBits = n
+End Function
+
+' Convierte un Double (0 a 2^32-1) a 8 digitos hexadecimales
+Private Function Hex32(ByVal v As Double) As String
+    Dim h As Long, l As Long
+    h = Int(v / 65536)
+    l = v - CDbl(h) * 65536
+    Hex32 = Right("0000" & Hex(h), 4) & Right("0000" & Hex(l), 4)
+End Function
+
+Private Function Tabs(ByVal largo As Long, ByVal largoMax As Long, ByVal anchoTab As Long) As String
+    Tabs = String(largoMax \ anchoTab - largo \ anchoTab + 1, vbTab)
+End Function
+
+Private Sub EscribirFichero(ByVal rutaFichero As String, ByVal contenido As String)
+    Dim streamTexto As Object, streamBinario As Object
+
+    Set streamTexto = CreateObject("ADODB.Stream")
+    With streamTexto
+        .Type = 2
+        .Charset = "utf-8"
+        .Open
+        .WriteText contenido
+        .Position = 3              ' saltar el BOM
+    End With
+
+    Set streamBinario = CreateObject("ADODB.Stream")
+    With streamBinario
+        .Type = 1
+        .Open
+    End With
+    streamTexto.CopyTo streamBinario
+    streamBinario.SaveToFile rutaFichero, 2
+
+    streamTexto.Close
+    streamBinario.Close
+End Sub

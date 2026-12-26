@@ -43,17 +43,17 @@ entity bram_dualport is
         dout_b : out std_logic_vector(C_DATA_WIDTH-1 downto 0)
     );
     -- DEBUG
-    attribute mark_debug : string;
-    attribute mark_debug of en_a   : signal is "true";
-    attribute mark_debug of we_a   : signal is "true";
-    attribute mark_debug of addr_a : signal is "true";
-    attribute mark_debug of din_a  : signal is "true";
-    attribute mark_debug of dout_a : signal is "true";
-    attribute mark_debug of en_b   : signal is "true";
-    attribute mark_debug of we_b   : signal is "true";
-    attribute mark_debug of addr_b : signal is "true";
-    attribute mark_debug of din_b  : signal is "true";
-    attribute mark_debug of dout_b : signal is "true";
+    -- attribute mark_debug : string;
+    -- attribute mark_debug of en_a   : signal is "true";
+    -- attribute mark_debug of we_a   : signal is "true";
+    -- attribute mark_debug of addr_a : signal is "true";
+    -- attribute mark_debug of din_a  : signal is "true";
+    -- attribute mark_debug of dout_a : signal is "true";
+    -- attribute mark_debug of en_b   : signal is "true";
+    -- attribute mark_debug of we_b   : signal is "true";
+    -- attribute mark_debug of addr_b : signal is "true";
+    -- attribute mark_debug of din_b  : signal is "true";
+    -- attribute mark_debug of dout_b : signal is "true";
 end bram_dualport;
 
 architecture behavioral of bram_dualport is
@@ -71,7 +71,8 @@ architecture behavioral of bram_dualport is
 
     -- RAM definitions
     type mem_t is array (0 to C_MEM_DEPTH-1) of std_logic_vector(C_DATA_WIDTH-1 downto 0);
-    shared variable mem : mem_t := (others => (others => '0'));      -- RAM memory implementation
+    -- shared variable mem : mem_t := (others => (others => '0'));      -- RAM memory implementation -- NOTE (1)
+    shared variable mem : mem_t := (others => (others => '1'));      -- RAM memory implementation -- NOTE (1)
     signal data_a       : std_logic_vector(C_DATA_WIDTH-1 downto 0); -- Port A memory data out
     signal data_b       : std_logic_vector(C_DATA_WIDTH-1 downto 0); -- Port B memory data out
 
@@ -80,6 +81,9 @@ architecture behavioral of bram_dualport is
     attribute ram_style of mem : variable is "block";
 
 begin
+
+    -- NOTE: Cambios para mejorar timing
+    -- NOTE (1): Se registra la resta en el dominio lento para evitar hacer la resta y comparación el dominio rápido.
 
     ------------
     -- Port A --

@@ -1,0 +1,26 @@
+Comando : python3 run_autotest.py pwm_top
+Repeticiones: 20
+Logs en : ./autotest/logs/20261216_134421_pwm_top
+----------------------------------------
+[1/20] OK    (seed 1)
+[2/20] OK    (seed 2)
+[3/20] OK    (seed 3)
+[4/20] OK    (seed 4)
+[5/20] OK    (seed 5)
+[6/20] OK    (seed 6)
+[7/20] OK    (seed 7)
+[8/20] OK    (seed 8)
+[9/20] OK    (seed 9)
+[10/20] OK    (seed 10)
+[11/20] OK    (seed 11)
+[12/20] OK    (seed 12)
+[13/20] OK    (seed 13)
+[14/20] OK    (seed 14)
+[15/20] OK    (seed 15)
+[16/20] OK    (seed 16)
+[17/20] OK    (seed 17)
+[18/20] OK    (seed 18)
+[19/20] OK    (seed 19)
+[20/20] OK    (seed 20)
+----------------------------------------
+Correctas: 20 | Fallidas: 0

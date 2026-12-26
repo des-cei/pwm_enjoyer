@@ -1,0 +1,429 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wave_config>
+   <wave_state>
+   </wave_state>
+   <db_ref_list>
+      <db_ref path="pwm_enjoyer_axi_tb_behav.wdb" id="1">
+         <top_modules>
+            <top_module name="axi_vip_pkg" />
+            <top_module name="glbl" />
+            <top_module name="mapa_reg_pkg" />
+            <top_module name="mapa_reg_pkg" />
+            <top_module name="pwm_enjoyer_axi_tb" />
+            <top_module name="pwm_pkg" />
+            <top_module name="std" />
+            <top_module name="xil_common_vip_pkg" />
+         </top_modules>
+      </db_ref>
+   </db_ref_list>
+   <zoom_setting>
+      <ZoomStartTime time="10,851.914000 us"></ZoomStartTime>
+      <ZoomEndTime time="11,219.414001 us"></ZoomEndTime>
+      <Cursor1Time time="10,948.414000 us"></Cursor1Time>
+   </zoom_setting>
+   <column_width_setting>
+      <NameColumnWidth column_width="225"></NameColumnWidth>
+      <ValueColumnWidth column_width="71"></ValueColumnWidth>
+   </column_width_setting>
+   <WVObjectSize size="25" />
+   <wvobject fp_name="/pwm_enjoyer_axi_tb/test" type="array">
+      <obj_property name="ElementShortName">test[71:0]</obj_property>
+      <obj_property name="ObjectShortName">test[71:0]</obj_property>
+      <obj_property name="Radix">ASCIIRADIX</obj_property>
+      <obj_property name="CustomSignalColor">#DCDCDC</obj_property>
+      <obj_property name="UseCustomSignalColor">true</obj_property>
+   </wvobject>
+   <wvobject fp_name="/pwm_enjoyer_axi_tb/aresetn_i" type="logic">
+      <obj_property name="ElementShortName">aresetn_i</obj_property>
+      <obj_property name="ObjectShortName">aresetn_i</obj_property>
+      <obj_property name="CustomSignalColor">#00FF7F</obj_property>
+      <obj_property name="UseCustomSignalColor">true</obj_property>
+   </wvobject>
+   <wvobject fp_name="/pwm_enjoyer_axi_tb/aclk_i" type="logic">
+      <obj_property name="ElementShortName">aclk_i</obj_property>
+      <obj_property name="ObjectShortName">aclk_i</obj_property>
+      <obj_property name="CustomSignalColor">#00FF7F</obj_property>
+      <obj_property name="UseCustomSignalColor">true</obj_property>
+   </wvobject>
+   <wvobject fp_name="/pwm_enjoyer_axi_tb/UUT/pwm_enjoyer_axi_vip_bd_i/PWM_ENJOYER_AXI/U0/pwm_enjoyer_i/CLK_FAST_I" type="logic">
+      <obj_property name="ElementShortName">CLK_FAST_I</obj_property>
+      <obj_property name="ObjectShortName">CLK_FAST_I</obj_property>
+   </wvobject>
+   <wvobject fp_name="/pwm_enjoyer_axi_tb/UUT/pwm_enjoyer_axi_vip_bd_i/PWM_ENJOYER_AXI/U0/pwm_enjoyer_i/CLK_SLOW_I" type="logic">
+      <obj_property name="ElementShortName">CLK_SLOW_I</obj_property>
+      <obj_property name="ObjectShortName">CLK_SLOW_I</obj_property>
+   </wvobject>
+   <wvobject fp_name="/pwm_enjoyer_axi_tb/UUT/pwm_enjoyer_axi_vip_bd_i/PWM_ENJOYER_AXI/U0/pwm_enjoyer_i/REG_DIRECCIONES_I" type="array">
+      <obj_property name="ElementShortName">REG_DIRECCIONES_I[31:0]</obj_property>
+      <obj_property name="ObjectShortName">REG_DIRECCIONES_I[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/pwm_enjoyer_axi_tb/UUT/pwm_enjoyer_axi_vip_bd_i/PWM_ENJOYER_AXI/U0/pwm_enjoyer_i/REG_CONTROL_I" type="array">
+      <obj_property name="ElementShortName">REG_CONTROL_I[31:0]</obj_property>
+      <obj_property name="ObjectShortName">REG_CONTROL_I[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/pwm_enjoyer_axi_tb/UUT/pwm_enjoyer_axi_vip_bd_i/PWM_ENJOYER_AXI/U0/pwm_enjoyer_i/ACCESO_CONTROL_I" type="logic">
+      <obj_property name="ElementShortName">ACCESO_CONTROL_I</obj_property>
+      <obj_property name="ObjectShortName">ACCESO_CONTROL_I</obj_property>
+      <obj_property name="CustomSignalColor">#008000</obj_property>
+      <obj_property name="UseCustomSignalColor">true</obj_property>
+   </wvobject>
+   <wvobject fp_name="/pwm_enjoyer_axi_tb/UUT/pwm_enjoyer_axi_vip_bd_i/PWM_ENJOYER_AXI/U0/pwm_enjoyer_i/control_unit_i/r_state" type="other">
+      <obj_property name="ElementShortName">r_state</obj_property>
+      <obj_property name="ObjectShortName">r_state</obj_property>
+      <obj_property name="CustomSignalColor">#00FFFF</obj_property>
+      <obj_property name="UseCustomSignalColor">true</obj_property>
+   </wvobject>
+   <wvobject fp_name="/pwm_enjoyer_axi_tb/UUT/pwm_enjoyer_axi_vip_bd_i/PWM_ENJOYER_AXI/U0/pwm_enjoyer_i/REG_WR_DATA_I" type="array">
+      <obj_property name="ElementShortName">REG_WR_DATA_I[31:0]</obj_property>
+      <obj_property name="ObjectShortName">REG_WR_DATA_I[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/pwm_enjoyer_axi_tb/UUT/pwm_enjoyer_axi_vip_bd_i/PWM_ENJOYER_AXI/U0/pwm_enjoyer_i/REG_WR_DATA_VALID_I" type="array">
+      <obj_property name="ElementShortName">REG_WR_DATA_VALID_I[31:0]</obj_property>
+      <obj_property name="ObjectShortName">REG_WR_DATA_VALID_I[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/pwm_enjoyer_axi_tb/UUT/pwm_enjoyer_axi_vip_bd_i/PWM_ENJOYER_AXI/U0/pwm_enjoyer_i/REG_N_ADDR_I" type="array">
+      <obj_property name="ElementShortName">REG_N_ADDR_I[31:0]</obj_property>
+      <obj_property name="ObjectShortName">REG_N_ADDR_I[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/pwm_enjoyer_axi_tb/UUT/pwm_enjoyer_axi_vip_bd_i/PWM_ENJOYER_AXI/U0/pwm_enjoyer_i/REG_INIT_POL_I" type="array">
+      <obj_property name="ElementShortName">REG_INIT_POL_I[31:0]</obj_property>
+      <obj_property name="ObjectShortName">REG_INIT_POL_I[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="group292" type="group">
+      <obj_property name="label">wr_check</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <wvobject fp_name="/pwm_enjoyer_axi_tb/UUT/pwm_enjoyer_axi_vip_bd_i/PWM_ENJOYER_AXI/U0/pwm_enjoyer_i/control_unit_i/gen_wr_check/wr_check_i/r_err_data" type="logic">
+         <obj_property name="ElementShortName">r_err_data</obj_property>
+         <obj_property name="ObjectShortName">r_err_data</obj_property>
+         <obj_property name="CustomSignalColor">#FAAFBE</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject fp_name="/pwm_enjoyer_axi_tb/UUT/pwm_enjoyer_axi_vip_bd_i/PWM_ENJOYER_AXI/U0/pwm_enjoyer_i/control_unit_i/gen_wr_check/wr_check_i/r_err_num_addr" type="logic">
+         <obj_property name="ElementShortName">r_err_num_addr</obj_property>
+         <obj_property name="ObjectShortName">r_err_num_addr</obj_property>
+         <obj_property name="CustomSignalColor">#FAAFBE</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject fp_name="/pwm_enjoyer_axi_tb/UUT/pwm_enjoyer_axi_vip_bd_i/PWM_ENJOYER_AXI/U0/pwm_enjoyer_i/control_unit_i/gen_wr_check/wr_check_i/r_err_sum_data" type="logic">
+         <obj_property name="ElementShortName">r_err_sum_data</obj_property>
+         <obj_property name="ObjectShortName">r_err_sum_data</obj_property>
+         <obj_property name="CustomSignalColor">#FAAFBE</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject fp_name="/pwm_enjoyer_axi_tb/UUT/pwm_enjoyer_axi_vip_bd_i/PWM_ENJOYER_AXI/U0/pwm_enjoyer_i/control_unit_i/gen_wr_check/wr_check_i/r_cnt_addr" type="array">
+         <obj_property name="ElementShortName">r_cnt_addr[7:0]</obj_property>
+         <obj_property name="ObjectShortName">r_cnt_addr[7:0]</obj_property>
+         <obj_property name="CustomSignalColor">#FAAFBE</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/pwm_enjoyer_axi_tb/UUT/pwm_enjoyer_axi_vip_bd_i/PWM_ENJOYER_AXI/U0/pwm_enjoyer_i/control_unit_i/gen_wr_check/wr_check_i/r_sum_data" type="array">
+         <obj_property name="ElementShortName">r_sum_data[32:0]</obj_property>
+         <obj_property name="ObjectShortName">r_sum_data[32:0]</obj_property>
+         <obj_property name="CustomSignalColor">#FAAFBE</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/pwm_enjoyer_axi_tb/UUT/pwm_enjoyer_axi_vip_bd_i/PWM_ENJOYER_AXI/U0/pwm_enjoyer_i/control_unit_i/gen_wr_check/wr_check_i/CHECK_WR_O" type="logic">
+         <obj_property name="ElementShortName">CHECK_WR_O</obj_property>
+         <obj_property name="ObjectShortName">CHECK_WR_O</obj_property>
+         <obj_property name="CustomSignalColor">#FF00FF</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject fp_name="/pwm_enjoyer_axi_tb/UUT/pwm_enjoyer_axi_vip_bd_i/PWM_ENJOYER_AXI/U0/pwm_enjoyer_i/control_unit_i/gen_wr_check/wr_check_i/CHECK_ERR_O" type="array">
+         <obj_property name="ElementShortName">CHECK_ERR_O[2:0]</obj_property>
+         <obj_property name="ObjectShortName">CHECK_ERR_O[2:0]</obj_property>
+         <obj_property name="CustomSignalColor">#FF00FF</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject fp_name="/pwm_enjoyer_axi_tb/UUT/pwm_enjoyer_axi_vip_bd_i/PWM_ENJOYER_AXI/U0/pwm_enjoyer_i/REG_ERRORES_CFG_O" type="array">
+      <obj_property name="ElementShortName">REG_ERRORES_CFG_O[31:0]</obj_property>
+      <obj_property name="ObjectShortName">REG_ERRORES_CFG_O[31:0]</obj_property>
+      <obj_property name="CustomSignalColor">#008080</obj_property>
+      <obj_property name="UseCustomSignalColor">true</obj_property>
+   </wvobject>
+   <wvobject fp_name="/pwm_enjoyer_axi_tb/UUT/pwm_enjoyer_axi_vip_bd_i/PWM_ENJOYER_AXI/U0/pwm_enjoyer_i/REG_STATUS_01_16_O" type="array">
+      <obj_property name="ElementShortName">REG_STATUS_01_16_O[31:0]</obj_property>
+      <obj_property name="ObjectShortName">REG_STATUS_01_16_O[31:0]</obj_property>
+      <obj_property name="CustomSignalColor">#008080</obj_property>
+      <obj_property name="UseCustomSignalColor">true</obj_property>
+   </wvobject>
+   <wvobject fp_name="/pwm_enjoyer_axi_tb/UUT/pwm_enjoyer_axi_vip_bd_i/PWM_ENJOYER_AXI/U0/pwm_enjoyer_i/REG_STATUS_17_32_O" type="array">
+      <obj_property name="ElementShortName">REG_STATUS_17_32_O[31:0]</obj_property>
+      <obj_property name="ObjectShortName">REG_STATUS_17_32_O[31:0]</obj_property>
+      <obj_property name="CustomSignalColor">#008080</obj_property>
+      <obj_property name="UseCustomSignalColor">true</obj_property>
+   </wvobject>
+   <wvobject fp_name="/pwm_enjoyer_axi_tb/UUT/pwm_enjoyer_axi_vip_bd_i/PWM_ENJOYER_AXI/U0/pwm_enjoyer_i/REG_ERR_CFG_BLOQ_O" type="array">
+      <obj_property name="ElementShortName">REG_ERR_CFG_BLOQ_O[31:0]</obj_property>
+      <obj_property name="ObjectShortName">REG_ERR_CFG_BLOQ_O[31:0]</obj_property>
+      <obj_property name="CustomSignalColor">#008080</obj_property>
+      <obj_property name="UseCustomSignalColor">true</obj_property>
+   </wvobject>
+   <wvobject fp_name="/pwm_enjoyer_axi_tb/UUT/pwm_enjoyer_axi_vip_bd_i/PWM_ENJOYER_AXI/U0/pwm_enjoyer_i/control_unit_i/s_check_wr" type="logic">
+      <obj_property name="ElementShortName">s_check_wr</obj_property>
+      <obj_property name="ObjectShortName">s_check_wr</obj_property>
+      <obj_property name="CustomSignalColor">#008000</obj_property>
+      <obj_property name="UseCustomSignalColor">true</obj_property>
+   </wvobject>
+   <wvobject fp_name="/pwm_enjoyer_axi_tb/UUT/pwm_enjoyer_axi_vip_bd_i/PWM_ENJOYER_AXI/U0/pwm_enjoyer_i/s_pwm_top_inputs_fast[0].cfg_rdy" type="logic">
+      <obj_property name="ElementShortName">.cfg_rdy</obj_property>
+      <obj_property name="ObjectShortName">.cfg_rdy</obj_property>
+   </wvobject>
+   <wvobject fp_name="/pwm_enjoyer_axi_tb/UUT/pwm_enjoyer_axi_vip_bd_i/PWM_ENJOYER_AXI/U0/pwm_enjoyer_i/s_pwm_top_inputs_fast[0].cfg_set" type="logic">
+      <obj_property name="ElementShortName">.cfg_set</obj_property>
+      <obj_property name="ObjectShortName">.cfg_set</obj_property>
+   </wvobject>
+   <wvobject fp_name="/pwm_enjoyer_axi_tb/UUT/pwm_enjoyer_axi_vip_bd_i/PWM_ENJOYER_AXI/U0/pwm_enjoyer_i/\gen_pwm_top_i(0)\/pwm_i/pwm_fsm_i/r_change" type="array">
+      <obj_property name="ElementShortName">r_change[2:0]</obj_property>
+      <obj_property name="ObjectShortName">r_change[2:0]</obj_property>
+      <obj_property name="CustomSignalColor">#FF00FF</obj_property>
+      <obj_property name="UseCustomSignalColor">true</obj_property>
+   </wvobject>
+   <wvobject fp_name="/pwm_enjoyer_axi_tb/UUT/pwm_enjoyer_axi_vip_bd_i/PWM_ENJOYER_AXI/U0/pwm_enjoyer_i/\gen_pwm_top_i(0)\/pwm_i/pwm_fsm_i/r_cfg_bloq" type="logic">
+      <obj_property name="ElementShortName">r_cfg_bloq</obj_property>
+      <obj_property name="ObjectShortName">r_cfg_bloq</obj_property>
+      <obj_property name="CustomSignalColor">#FF00FF</obj_property>
+      <obj_property name="UseCustomSignalColor">true</obj_property>
+   </wvobject>
+   <wvobject fp_name="group329" type="group">
+      <obj_property name="label">pwm_0</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <wvobject fp_name="/pwm_enjoyer_axi_tb/UUT/pwm_enjoyer_axi_vip_bd_i/PWM_ENJOYER_AXI/U0/pwm_enjoyer_i/\gen_pwm_top_i(0)\/pwm_i/EN_I" type="logic">
+         <obj_property name="ElementShortName">EN_I</obj_property>
+         <obj_property name="ObjectShortName">EN_I</obj_property>
+      </wvobject>
+      <wvobject fp_name="/pwm_enjoyer_axi_tb/UUT/pwm_enjoyer_axi_vip_bd_i/PWM_ENJOYER_AXI/U0/pwm_enjoyer_i/\gen_pwm_top_i(0)\/pwm_i/EN_WR_I" type="logic">
+         <obj_property name="ElementShortName">EN_WR_I</obj_property>
+         <obj_property name="ObjectShortName">EN_WR_I</obj_property>
+      </wvobject>
+      <wvobject fp_name="/pwm_enjoyer_axi_tb/UUT/pwm_enjoyer_axi_vip_bd_i/PWM_ENJOYER_AXI/U0/pwm_enjoyer_i/\gen_pwm_top_i(0)\/pwm_i/ADDR_WR_I" type="array">
+         <obj_property name="ElementShortName">ADDR_WR_I[6:0]</obj_property>
+         <obj_property name="ObjectShortName">ADDR_WR_I[6:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/pwm_enjoyer_axi_tb/UUT/pwm_enjoyer_axi_vip_bd_i/PWM_ENJOYER_AXI/U0/pwm_enjoyer_i/\gen_pwm_top_i(0)\/pwm_i/DATA_WR_I" type="array">
+         <obj_property name="ElementShortName">DATA_WR_I[24:0]</obj_property>
+         <obj_property name="ObjectShortName">DATA_WR_I[24:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/pwm_enjoyer_axi_tb/UUT/pwm_enjoyer_axi_vip_bd_i/PWM_ENJOYER_AXI/U0/pwm_enjoyer_i/\gen_pwm_top_i(0)\/pwm_i/N_ADDR_I" type="array">
+         <obj_property name="ElementShortName">N_ADDR_I[7:0]</obj_property>
+         <obj_property name="ObjectShortName">N_ADDR_I[7:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/pwm_enjoyer_axi_tb/UUT/pwm_enjoyer_axi_vip_bd_i/PWM_ENJOYER_AXI/U0/pwm_enjoyer_i/\gen_pwm_top_i(0)\/pwm_i/INIT_POL_I" type="logic">
+         <obj_property name="ElementShortName">INIT_POL_I</obj_property>
+         <obj_property name="ObjectShortName">INIT_POL_I</obj_property>
+      </wvobject>
+      <wvobject fp_name="/pwm_enjoyer_axi_tb/UUT/pwm_enjoyer_axi_vip_bd_i/PWM_ENJOYER_AXI/U0/pwm_enjoyer_i/\gen_pwm_top_i(0)\/pwm_i/CFG_RDY_I" type="logic">
+         <obj_property name="ElementShortName">CFG_RDY_I</obj_property>
+         <obj_property name="ObjectShortName">CFG_RDY_I</obj_property>
+      </wvobject>
+      <wvobject fp_name="/pwm_enjoyer_axi_tb/UUT/pwm_enjoyer_axi_vip_bd_i/PWM_ENJOYER_AXI/U0/pwm_enjoyer_i/\gen_pwm_top_i(0)\/pwm_i/CFG_SET_I" type="logic">
+         <obj_property name="ElementShortName">CFG_SET_I</obj_property>
+         <obj_property name="ObjectShortName">CFG_SET_I</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject fp_name="/pwm_enjoyer_axi_tb/pwm_o" type="array">
+      <obj_property name="ElementShortName">pwm_o[0:31]</obj_property>
+      <obj_property name="ObjectShortName">pwm_o[0:31]</obj_property>
+      <obj_property name="CustomSignalColor">#FFFF00</obj_property>
+      <obj_property name="UseCustomSignalColor">true</obj_property>
+      <obj_property name="Reversed">true</obj_property>
+      <obj_property name="isExpanded"></obj_property>
+      <wvobject fp_name="/pwm_enjoyer_axi_tb/pwm_o[31]" type="logic">
+         <obj_property name="ElementShortName">[31]</obj_property>
+         <obj_property name="ObjectShortName">[31]</obj_property>
+         <obj_property name="CustomSignalColor">#FFFF00</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject fp_name="/pwm_enjoyer_axi_tb/pwm_o[30]" type="logic">
+         <obj_property name="ElementShortName">[30]</obj_property>
+         <obj_property name="ObjectShortName">[30]</obj_property>
+         <obj_property name="CustomSignalColor">#FFFF00</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject fp_name="/pwm_enjoyer_axi_tb/pwm_o[29]" type="logic">
+         <obj_property name="ElementShortName">[29]</obj_property>
+         <obj_property name="ObjectShortName">[29]</obj_property>
+         <obj_property name="CustomSignalColor">#FFFF00</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject fp_name="/pwm_enjoyer_axi_tb/pwm_o[28]" type="logic">
+         <obj_property name="ElementShortName">[28]</obj_property>
+         <obj_property name="ObjectShortName">[28]</obj_property>
+         <obj_property name="CustomSignalColor">#FFFF00</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject fp_name="/pwm_enjoyer_axi_tb/pwm_o[27]" type="logic">
+         <obj_property name="ElementShortName">[27]</obj_property>
+         <obj_property name="ObjectShortName">[27]</obj_property>
+         <obj_property name="CustomSignalColor">#FFFF00</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject fp_name="/pwm_enjoyer_axi_tb/pwm_o[26]" type="logic">
+         <obj_property name="ElementShortName">[26]</obj_property>
+         <obj_property name="ObjectShortName">[26]</obj_property>
+         <obj_property name="CustomSignalColor">#FFFF00</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject fp_name="/pwm_enjoyer_axi_tb/pwm_o[25]" type="logic">
+         <obj_property name="ElementShortName">[25]</obj_property>
+         <obj_property name="ObjectShortName">[25]</obj_property>
+         <obj_property name="CustomSignalColor">#FFFF00</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject fp_name="/pwm_enjoyer_axi_tb/pwm_o[24]" type="logic">
+         <obj_property name="ElementShortName">[24]</obj_property>
+         <obj_property name="ObjectShortName">[24]</obj_property>
+         <obj_property name="CustomSignalColor">#FFFF00</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject fp_name="/pwm_enjoyer_axi_tb/pwm_o[23]" type="logic">
+         <obj_property name="ElementShortName">[23]</obj_property>
+         <obj_property name="ObjectShortName">[23]</obj_property>
+         <obj_property name="CustomSignalColor">#FFFF00</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject fp_name="/pwm_enjoyer_axi_tb/pwm_o[22]" type="logic">
+         <obj_property name="ElementShortName">[22]</obj_property>
+         <obj_property name="ObjectShortName">[22]</obj_property>
+         <obj_property name="CustomSignalColor">#FFFF00</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject fp_name="/pwm_enjoyer_axi_tb/pwm_o[21]" type="logic">
+         <obj_property name="ElementShortName">[21]</obj_property>
+         <obj_property name="ObjectShortName">[21]</obj_property>
+         <obj_property name="CustomSignalColor">#FFFF00</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject fp_name="/pwm_enjoyer_axi_tb/pwm_o[20]" type="logic">
+         <obj_property name="ElementShortName">[20]</obj_property>
+         <obj_property name="ObjectShortName">[20]</obj_property>
+         <obj_property name="CustomSignalColor">#FFFF00</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject fp_name="/pwm_enjoyer_axi_tb/pwm_o[19]" type="logic">
+         <obj_property name="ElementShortName">[19]</obj_property>
+         <obj_property name="ObjectShortName">[19]</obj_property>
+         <obj_property name="CustomSignalColor">#FFFF00</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject fp_name="/pwm_enjoyer_axi_tb/pwm_o[18]" type="logic">
+         <obj_property name="ElementShortName">[18]</obj_property>
+         <obj_property name="ObjectShortName">[18]</obj_property>
+         <obj_property name="CustomSignalColor">#FFFF00</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject fp_name="/pwm_enjoyer_axi_tb/pwm_o[17]" type="logic">
+         <obj_property name="ElementShortName">[17]</obj_property>
+         <obj_property name="ObjectShortName">[17]</obj_property>
+         <obj_property name="CustomSignalColor">#FFFF00</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject fp_name="/pwm_enjoyer_axi_tb/pwm_o[16]" type="logic">
+         <obj_property name="ElementShortName">[16]</obj_property>
+         <obj_property name="ObjectShortName">[16]</obj_property>
+         <obj_property name="CustomSignalColor">#FFFF00</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject fp_name="/pwm_enjoyer_axi_tb/pwm_o[15]" type="logic">
+         <obj_property name="ElementShortName">[15]</obj_property>
+         <obj_property name="ObjectShortName">[15]</obj_property>
+         <obj_property name="CustomSignalColor">#FFFF00</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject fp_name="/pwm_enjoyer_axi_tb/pwm_o[14]" type="logic">
+         <obj_property name="ElementShortName">[14]</obj_property>
+         <obj_property name="ObjectShortName">[14]</obj_property>
+         <obj_property name="CustomSignalColor">#FFFF00</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject fp_name="/pwm_enjoyer_axi_tb/pwm_o[13]" type="logic">
+         <obj_property name="ElementShortName">[13]</obj_property>
+         <obj_property name="ObjectShortName">[13]</obj_property>
+         <obj_property name="CustomSignalColor">#FFFF00</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject fp_name="/pwm_enjoyer_axi_tb/pwm_o[12]" type="logic">
+         <obj_property name="ElementShortName">[12]</obj_property>
+         <obj_property name="ObjectShortName">[12]</obj_property>
+         <obj_property name="CustomSignalColor">#FFFF00</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject fp_name="/pwm_enjoyer_axi_tb/pwm_o[11]" type="logic">
+         <obj_property name="ElementShortName">[11]</obj_property>
+         <obj_property name="ObjectShortName">[11]</obj_property>
+         <obj_property name="CustomSignalColor">#FFFF00</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject fp_name="/pwm_enjoyer_axi_tb/pwm_o[10]" type="logic">
+         <obj_property name="ElementShortName">[10]</obj_property>
+         <obj_property name="ObjectShortName">[10]</obj_property>
+         <obj_property name="CustomSignalColor">#FFFF00</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject fp_name="/pwm_enjoyer_axi_tb/pwm_o[9]" type="logic">
+         <obj_property name="ElementShortName">[9]</obj_property>
+         <obj_property name="ObjectShortName">[9]</obj_property>
+         <obj_property name="CustomSignalColor">#FFFF00</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject fp_name="/pwm_enjoyer_axi_tb/pwm_o[8]" type="logic">
+         <obj_property name="ElementShortName">[8]</obj_property>
+         <obj_property name="ObjectShortName">[8]</obj_property>
+         <obj_property name="CustomSignalColor">#FFFF00</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject fp_name="/pwm_enjoyer_axi_tb/pwm_o[7]" type="logic">
+         <obj_property name="ElementShortName">[7]</obj_property>
+         <obj_property name="ObjectShortName">[7]</obj_property>
+         <obj_property name="CustomSignalColor">#FFFF00</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject fp_name="/pwm_enjoyer_axi_tb/pwm_o[6]" type="logic">
+         <obj_property name="ElementShortName">[6]</obj_property>
+         <obj_property name="ObjectShortName">[6]</obj_property>
+         <obj_property name="CustomSignalColor">#FFFF00</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject fp_name="/pwm_enjoyer_axi_tb/pwm_o[5]" type="logic">
+         <obj_property name="ElementShortName">[5]</obj_property>
+         <obj_property name="ObjectShortName">[5]</obj_property>
+         <obj_property name="CustomSignalColor">#FFFF00</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject fp_name="/pwm_enjoyer_axi_tb/pwm_o[4]" type="logic">
+         <obj_property name="ElementShortName">[4]</obj_property>
+         <obj_property name="ObjectShortName">[4]</obj_property>
+         <obj_property name="CustomSignalColor">#FFFF00</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject fp_name="/pwm_enjoyer_axi_tb/pwm_o[3]" type="logic">
+         <obj_property name="ElementShortName">[3]</obj_property>
+         <obj_property name="ObjectShortName">[3]</obj_property>
+         <obj_property name="CustomSignalColor">#FFFF00</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject fp_name="/pwm_enjoyer_axi_tb/pwm_o[2]" type="logic">
+         <obj_property name="ElementShortName">[2]</obj_property>
+         <obj_property name="ObjectShortName">[2]</obj_property>
+         <obj_property name="CustomSignalColor">#FFFF00</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject fp_name="/pwm_enjoyer_axi_tb/pwm_o[1]" type="logic">
+         <obj_property name="ElementShortName">[1]</obj_property>
+         <obj_property name="ObjectShortName">[1]</obj_property>
+         <obj_property name="CustomSignalColor">#FFFF00</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject fp_name="/pwm_enjoyer_axi_tb/pwm_o[0]" type="logic">
+         <obj_property name="ElementShortName">[0]</obj_property>
+         <obj_property name="ObjectShortName">[0]</obj_property>
+         <obj_property name="CustomSignalColor">#FFFF00</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+   </wvobject>
+</wave_config>

@@ -1,0 +1,140 @@
+INFO cocotb: Running command: ghdl -i --work=pwm_counter /mnt/c/Users/ajmsalgado/SynologyDrive/Universidad/TFM/pwm_enjoyer/versiones/v8 - postverano/pwm_pkg.vhd /mnt/c/Users/ajmsalgado/SynologyDrive/Universidad/TFM/pwm_enjoyer/versiones/v8 - postverano/pwm_counter.vhd
+INFO cocotb: Running command: ghdl -m --work=pwm_counter pwm_counter
+INFO cocotb: analyze /mnt/c/Users/ajmsalgado/SynologyDrive/Universidad/TFM/pwm_enjoyer/versiones/v8 - postverano/pwm_pkg.vhd
+INFO cocotb: analyze /mnt/c/Users/ajmsalgado/SynologyDrive/Universidad/TFM/pwm_enjoyer/versiones/v8 - postverano/pwm_counter.vhd
+INFO cocotb: elaborate pwm_counter
+INFO cocotb: Running command: ghdl -r --work=pwm_counter pwm_counter --vpi=/home/ajmsalgado/.local/lib/python3.12/site-packages/cocotb/libs/libcocotbvpi_ghdl.so --wave=pwm_counter.vcd
+ERROR cocotb: loading VPI module '/home/ajmsalgado/.local/lib/python3.12/site-packages/cocotb/libs/libcocotbvpi_ghdl.so'
+INFO cocotb:      -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.12.so.1.0'
+INFO cocotb:      -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/ajmsalgado/.local/lib/python3.12/site-packages/cocotb/simulator.cpython-312-x86_64-linux-gnu.so'
+INFO cocotb:      -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.12 interpreter at /usr/bin/python3
+INFO cocotb:      -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+ERROR cocotb: VPI module loaded!
+INFO cocotb:      0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1795734197[49m[39m
+INFO cocotb:      0.00ns [33mWARNING [49m[39m gpi                                [33mvpi_iterate returned NULL for type vpiInstance for object NULL[49m[39m
+INFO cocotb:      0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /home/ajmsalgado/.local/lib/python3.12/site-packages/cocotb[49m[39m
+INFO cocotb:      0.00ns INFO     cocotb.initialize                  Running on GHDL version 6.0.0-dev (tarball) [Dunoon edition][49m[39m
+INFO cocotb:      0.00ns INFO     cocotb.regression                  Running tests[49m[39m
+INFO cocotb:      0.00ns INFO     cocotb.regression                  [34mrunning[49m[39m pwm_counter_tb_auto.test_1_config (1/2)[49m[39m
+INFO cocotb: 
+INFO cocotb: *** Debug ***
+INFO cocotb:  Nº Ciclos: 9
+INFO cocotb:  Config:    [1, 2, 4, 5, 10, 4, 1, 1, 1, 13, 9]
+INFO cocotb:  Init:      0
+INFO cocotb: *************
+INFO cocotb: 
+INFO cocotb:   3992.00ns INFO     cocotb.regression                  pwm_counter_tb_auto.test_1_config [32mpassed[49m[39m[49m[39m
+INFO cocotb:   3992.00ns INFO     cocotb.regression                  [34mrunning[49m[39m pwm_counter_tb_auto.test_n_config (2/2)[49m[39m
+INFO cocotb: 
+INFO cocotb: *** Debug ***
+INFO cocotb:  Nº Config: 1/12
+INFO cocotb:  Nº Ciclos: 2
+INFO cocotb:  Config:    [11, 10, 2, 11, 11, 9, 1, 15, 8, 3, 4]
+INFO cocotb:  Init:      1
+INFO cocotb: *************
+INFO cocotb: 
+INFO cocotb: 
+INFO cocotb: *** Debug ***
+INFO cocotb:  Nº Config: 2/12
+INFO cocotb:  Nº Ciclos: 10
+INFO cocotb:  Config:    [1, 1, 1, 14, 13, 14, 1, 1, 8]
+INFO cocotb:  Init:      0
+INFO cocotb: *************
+INFO cocotb: 
+INFO cocotb: 
+INFO cocotb: *** Debug ***
+INFO cocotb:  Nº Config: 3/12
+INFO cocotb:  Nº Ciclos: 5
+INFO cocotb:  Config:    [2, 1, 7, 5, 9, 7, 11, 4, 15, 13, 7, 3, 9, 10]
+INFO cocotb:  Init:      0
+INFO cocotb: *************
+INFO cocotb: 
+INFO cocotb: 
+INFO cocotb: *** Debug ***
+INFO cocotb:  Nº Config: 4/12
+INFO cocotb:  Nº Ciclos: 3
+INFO cocotb:  Config:    [6, 4, 6, 1, 1, 1, 1, 1, 9, 3, 3, 1, 1, 7, 2, 2]
+INFO cocotb:  Init:      1
+INFO cocotb: *************
+INFO cocotb: 
+INFO cocotb: 
+INFO cocotb: *** Debug ***
+INFO cocotb:  Nº Config: 5/12
+INFO cocotb:  Nº Ciclos: 3
+INFO cocotb:  Config:    [2, 14, 6]
+INFO cocotb:  Init:      0
+INFO cocotb: *************
+INFO cocotb: 
+INFO cocotb: 
+INFO cocotb: *** Debug ***
+INFO cocotb:  Nº Config: 6/12
+INFO cocotb:  Nº Ciclos: 10
+INFO cocotb:  Config:    [15, 4, 7, 15, 6, 2, 7, 14, 1]
+INFO cocotb:  Init:      1
+INFO cocotb: *************
+INFO cocotb: 
+INFO cocotb: 
+INFO cocotb: *** Debug ***
+INFO cocotb:  Nº Config: 7/12
+INFO cocotb:  Nº Ciclos: 2
+INFO cocotb:  Config:    [5, 1, 1, 1, 14, 8, 1, 7, 14, 11, 11, 9, 3, 7, 11, 7, 2]
+INFO cocotb:  Init:      1
+INFO cocotb: *************
+INFO cocotb: 
+INFO cocotb: 
+INFO cocotb: *** Debug ***
+INFO cocotb:  Nº Config: 8/12
+INFO cocotb:  Nº Ciclos: 10
+INFO cocotb:  Config:    [13, 12, 1, 10, 14, 1, 2, 1, 12, 4, 14, 12]
+INFO cocotb:  Init:      1
+INFO cocotb: *************
+INFO cocotb: 
+INFO cocotb: 
+INFO cocotb: *** Debug ***
+INFO cocotb:  Nº Config: 9/12
+INFO cocotb:  Nº Ciclos: 10
+INFO cocotb:  Config:    [2, 11, 2, 7, 15, 1, 1, 1, 5, 13, 1, 1, 15, 1, 12]
+INFO cocotb:  Init:      0
+INFO cocotb: *************
+INFO cocotb: 
+INFO cocotb: 
+INFO cocotb: *** Debug ***
+INFO cocotb:  Nº Config: 10/12
+INFO cocotb:  Nº Ciclos: 3
+INFO cocotb:  Config:    [13, 5, 4, 5, 11, 4, 1, 1, 3, 1, 1]
+INFO cocotb:  Init:      0
+INFO cocotb: *************
+INFO cocotb: 
+INFO cocotb: 
+INFO cocotb: *** Debug ***
+INFO cocotb:  Nº Config: 11/12
+INFO cocotb:  Nº Ciclos: 8
+INFO cocotb:  Config:    [7, 9, 10, 8, 8, 4, 1, 10, 1, 5, 1, 1, 5, 13, 4, 1, 10, 1]
+INFO cocotb:  Init:      0
+INFO cocotb: *************
+INFO cocotb: 
+INFO cocotb: 
+INFO cocotb: *** Debug ***
+INFO cocotb:  Nº Config: 12/12
+INFO cocotb:  Nº Ciclos: 10
+INFO cocotb:  Config:    [4, 1]
+INFO cocotb:  Init:      0
+INFO cocotb: *************
+INFO cocotb: 
+INFO cocotb:  45768.00ns INFO     cocotb.regression                  pwm_counter_tb_auto.test_n_config [32mpassed[49m[39m[49m[39m
+INFO cocotb:  45768.00ns INFO     cocotb.regression                  *******************************************************************************************
+INFO cocotb:                                                         ** TEST                               STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+INFO cocotb:                                                         *******************************************************************************************
+INFO cocotb:                                                         ** pwm_counter_tb_auto.test_1_config  [32m PASS [49m[39m       3992.00           0.01     291074.14  **
+INFO cocotb:                                                         ** pwm_counter_tb_auto.test_n_config  [32m PASS [49m[39m      41776.00           0.16     260725.99  **
+INFO cocotb:                                                         *******************************************************************************************
+INFO cocotb:                                                         ** TESTS=2 PASS=2 FAIL=0 SKIP=0                   45768.00           0.17     262224.86  **
+INFO cocotb:                                                         *******************************************************************************************
+INFO cocotb:                                                         [49m[39m
+INFO cocotb: Results file: /mnt/c/Users/ajmsalgado/SynologyDrive/Universidad/TFM/pwm_enjoyer/versiones/v8 - postverano/autotest/sim_build/myekz_bu_results.xml
+Ejecutando pwm_counter_runner_cocotb.py...
+----------------------------------------
+----------------------------------------
+Obtenido pwm_counter.vcd.
+Directorio sim_build eliminado.
+Directorio __pycache__ eliminado.

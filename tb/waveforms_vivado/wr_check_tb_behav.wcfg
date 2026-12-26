@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wave_config>
+   <wave_state>
+   </wave_state>
+   <db_ref_list>
+      <db_ref path="wr_check_tb_behav.wdb" id="1">
+         <top_modules>
+            <top_module name="pwm_pkg" />
+            <top_module name="wr_check_tb" />
+         </top_modules>
+      </db_ref>
+   </db_ref_list>
+   <zoom_setting>
+      <ZoomStartTime time="98.434 ns"></ZoomStartTime>
+      <ZoomEndTime time="239.835 ns"></ZoomEndTime>
+      <Cursor1Time time="174.434 ns"></Cursor1Time>
+   </zoom_setting>
+   <column_width_setting>
+      <NameColumnWidth column_width="249"></NameColumnWidth>
+      <ValueColumnWidth column_width="75"></ValueColumnWidth>
+   </column_width_setting>
+   <WVObjectSize size="18" />
+   <wvobject fp_name="/wr_check_tb/state" type="array">
+      <obj_property name="ElementShortName">state[1:8]</obj_property>
+      <obj_property name="ObjectShortName">state[1:8]</obj_property>
+      <obj_property name="CustomSignalColor">#FFFF00</obj_property>
+      <obj_property name="UseCustomSignalColor">true</obj_property>
+   </wvobject>
+   <wvobject fp_name="/wr_check_tb/CLK_I" type="logic">
+      <obj_property name="ElementShortName">CLK_I</obj_property>
+      <obj_property name="ObjectShortName">CLK_I</obj_property>
+   </wvobject>
+   <wvobject fp_name="/wr_check_tb/RST_I" type="logic">
+      <obj_property name="ElementShortName">RST_I</obj_property>
+      <obj_property name="ObjectShortName">RST_I</obj_property>
+   </wvobject>
+   <wvobject fp_name="/wr_check_tb/EN_WR_I" type="logic">
+      <obj_property name="ElementShortName">EN_WR_I</obj_property>
+      <obj_property name="ObjectShortName">EN_WR_I</obj_property>
+   </wvobject>
+   <wvobject fp_name="/wr_check_tb/ADDR_WR_I" type="array">
+      <obj_property name="ElementShortName">ADDR_WR_I[6:0]</obj_property>
+      <obj_property name="ObjectShortName">ADDR_WR_I[6:0]</obj_property>
+      <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/wr_check_tb/DATA_WR_I" type="array">
+      <obj_property name="ElementShortName">DATA_WR_I[24:0]</obj_property>
+      <obj_property name="ObjectShortName">DATA_WR_I[24:0]</obj_property>
+      <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/wr_check_tb/N_ADDR_I" type="array">
+      <obj_property name="ElementShortName">N_ADDR_I[7:0]</obj_property>
+      <obj_property name="ObjectShortName">N_ADDR_I[7:0]</obj_property>
+      <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/wr_check_tb/wr_check_i/r_err_data" type="logic">
+      <obj_property name="ElementShortName">r_err_data</obj_property>
+      <obj_property name="ObjectShortName">r_err_data</obj_property>
+      <obj_property name="CustomSignalColor">#FF00FF</obj_property>
+      <obj_property name="UseCustomSignalColor">true</obj_property>
+   </wvobject>
+   <wvobject fp_name="/wr_check_tb/wr_check_i/r_err_num_addr" type="logic">
+      <obj_property name="ElementShortName">r_err_num_addr</obj_property>
+      <obj_property name="ObjectShortName">r_err_num_addr</obj_property>
+      <obj_property name="CustomSignalColor">#FF00FF</obj_property>
+      <obj_property name="UseCustomSignalColor">true</obj_property>
+   </wvobject>
+   <wvobject fp_name="/wr_check_tb/wr_check_i/r_err_sum_data" type="logic">
+      <obj_property name="ElementShortName">r_err_sum_data</obj_property>
+      <obj_property name="ObjectShortName">r_err_sum_data</obj_property>
+      <obj_property name="CustomSignalColor">#FF00FF</obj_property>
+      <obj_property name="UseCustomSignalColor">true</obj_property>
+   </wvobject>
+   <wvobject fp_name="/wr_check_tb/SET_I" type="logic">
+      <obj_property name="ElementShortName">SET_I</obj_property>
+      <obj_property name="ObjectShortName">SET_I</obj_property>
+      <obj_property name="CustomSignalColor">#00FFFF</obj_property>
+      <obj_property name="UseCustomSignalColor">true</obj_property>
+   </wvobject>
+   <wvobject fp_name="/wr_check_tb/wr_check_i/r_set" type="logic">
+      <obj_property name="ElementShortName">r_set</obj_property>
+      <obj_property name="ObjectShortName">r_set</obj_property>
+   </wvobject>
+   <wvobject fp_name="/wr_check_tb/wr_check_i/r_set_d1" type="logic">
+      <obj_property name="ElementShortName">r_set_d1</obj_property>
+      <obj_property name="ObjectShortName">r_set_d1</obj_property>
+   </wvobject>
+   <wvobject fp_name="/wr_check_tb/wr_check_i/s_start" type="logic">
+      <obj_property name="ElementShortName">s_start</obj_property>
+      <obj_property name="ObjectShortName">s_start</obj_property>
+   </wvobject>
+   <wvobject fp_name="/wr_check_tb/wr_check_i/r_init" type="logic">
+      <obj_property name="ElementShortName">r_init</obj_property>
+      <obj_property name="ObjectShortName">r_init</obj_property>
+   </wvobject>
+   <wvobject fp_name="/wr_check_tb/wr_check_i/s_stop" type="logic">
+      <obj_property name="ElementShortName">s_stop</obj_property>
+      <obj_property name="ObjectShortName">s_stop</obj_property>
+   </wvobject>
+   <wvobject fp_name="/wr_check_tb/CHECK_WR_O" type="logic">
+      <obj_property name="ElementShortName">CHECK_WR_O</obj_property>
+      <obj_property name="ObjectShortName">CHECK_WR_O</obj_property>
+   </wvobject>
+   <wvobject fp_name="/wr_check_tb/CHECK_ERR_O" type="array">
+      <obj_property name="ElementShortName">CHECK_ERR_O[2:0]</obj_property>
+      <obj_property name="ObjectShortName">CHECK_ERR_O[2:0]</obj_property>
+   </wvobject>
+</wave_config>

@@ -1,0 +1,16 @@
+Comando : python3 run_autotest.py pwm_bram_ctrlr
+Repeticiones: 10
+Logs en : ./autotest/logs/20261127_000346_pwm_bram_ctrlr
+----------------------------------------
+[1/10] OK    (seed 1)
+[2/10] OK    (seed 2)
+[3/10] OK    (seed 3)
+[4/10] OK    (seed 4)
+[5/10] OK    (seed 5)
+[6/10] OK    (seed 6)
+[7/10] OK    (seed 7)
+[8/10] OK    (seed 8)
+[9/10] OK    (seed 9)
+[10/10] OK    (seed 10)
+----------------------------------------
+Correctas: 10 | Fallidas: 0

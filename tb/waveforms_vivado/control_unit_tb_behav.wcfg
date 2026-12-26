@@ -1,0 +1,336 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wave_config>
+   <wave_state>
+   </wave_state>
+   <db_ref_list>
+      <db_ref path="control_unit_tb_behav.wdb" id="1">
+         <top_modules>
+            <top_module name="control_unit_tb" />
+            <top_module name="glbl" />
+            <top_module name="pwm_pkg" />
+         </top_modules>
+      </db_ref>
+   </db_ref_list>
+   <zoom_setting>
+      <ZoomStartTime time="0.000 ns"></ZoomStartTime>
+      <ZoomEndTime time="355.501 ns"></ZoomEndTime>
+      <Cursor1Time time="0.000 ns"></Cursor1Time>
+   </zoom_setting>
+   <column_width_setting>
+      <NameColumnWidth column_width="249"></NameColumnWidth>
+      <ValueColumnWidth column_width="71"></ValueColumnWidth>
+   </column_width_setting>
+   <WVObjectSize size="26" />
+   <wvobject fp_name="/control_unit_tb/RST_I" type="logic">
+      <obj_property name="ElementShortName">RST_I</obj_property>
+      <obj_property name="ObjectShortName">RST_I</obj_property>
+   </wvobject>
+   <wvobject fp_name="/control_unit_tb/state" type="array">
+      <obj_property name="ElementShortName">state[1:8]</obj_property>
+      <obj_property name="ObjectShortName">state[1:8]</obj_property>
+      <obj_property name="CustomSignalColor">#FFFF00</obj_property>
+      <obj_property name="UseCustomSignalColor">true</obj_property>
+   </wvobject>
+   <wvobject fp_name="/control_unit_tb/CLK_FAST_I" type="logic">
+      <obj_property name="ElementShortName">CLK_FAST_I</obj_property>
+      <obj_property name="ObjectShortName">CLK_FAST_I</obj_property>
+   </wvobject>
+   <wvobject fp_name="/control_unit_tb/CLK_SLOW_I" type="logic">
+      <obj_property name="ElementShortName">CLK_SLOW_I</obj_property>
+      <obj_property name="ObjectShortName">CLK_SLOW_I</obj_property>
+   </wvobject>
+   <wvobject fp_name="/control_unit_tb/REG_DIRECCIONES_I" type="array">
+      <obj_property name="ElementShortName">REG_DIRECCIONES_I[31:0]</obj_property>
+      <obj_property name="ObjectShortName">REG_DIRECCIONES_I[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/control_unit_tb/REG_CONTROL_I" type="array">
+      <obj_property name="ElementShortName">REG_CONTROL_I[31:0]</obj_property>
+      <obj_property name="ObjectShortName">REG_CONTROL_I[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/control_unit_tb/control_unit_i/ACCESO_CONTROL_I" type="logic">
+      <obj_property name="ElementShortName">ACCESO_CONTROL_I</obj_property>
+      <obj_property name="ObjectShortName">ACCESO_CONTROL_I</obj_property>
+      <obj_property name="CustomSignalColor">#008000</obj_property>
+      <obj_property name="UseCustomSignalColor">true</obj_property>
+   </wvobject>
+   <wvobject fp_name="vbus79" type="vbus">
+      <obj_property name="label">s_control_pulso</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="CustomSignalColor">#00FFFF</obj_property>
+      <obj_property name="UseCustomSignalColor">true</obj_property>
+      <wvobject fp_name="/control_unit_tb/control_unit_i/s_control_pulso[3]" type="logic">
+         <obj_property name="ElementShortName">[3]</obj_property>
+         <obj_property name="ObjectShortName">[3]</obj_property>
+         <obj_property name="CustomSignalColor">#00FFFF</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject fp_name="/control_unit_tb/control_unit_i/s_control_pulso[2]" type="logic">
+         <obj_property name="ElementShortName">[2]</obj_property>
+         <obj_property name="ObjectShortName">[2]</obj_property>
+         <obj_property name="CustomSignalColor">#00FFFF</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject fp_name="/control_unit_tb/control_unit_i/s_control_pulso[1]" type="logic">
+         <obj_property name="ElementShortName">[1]</obj_property>
+         <obj_property name="ObjectShortName">[1]</obj_property>
+         <obj_property name="CustomSignalColor">#00FFFF</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject fp_name="/control_unit_tb/control_unit_i/s_control_pulso[0]" type="logic">
+         <obj_property name="ElementShortName">[0]</obj_property>
+         <obj_property name="ObjectShortName">[0]</obj_property>
+         <obj_property name="CustomSignalColor">#00FFFF</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject fp_name="/control_unit_tb/control_unit_i/s_end_cfg_pulso" type="logic">
+      <obj_property name="ElementShortName">s_end_cfg_pulso</obj_property>
+      <obj_property name="ObjectShortName">s_end_cfg_pulso</obj_property>
+      <obj_property name="CustomSignalColor">#008080</obj_property>
+      <obj_property name="UseCustomSignalColor">true</obj_property>
+   </wvobject>
+   <wvobject fp_name="/control_unit_tb/REG_WR_DATA_I" type="array">
+      <obj_property name="ElementShortName">REG_WR_DATA_I[31:0]</obj_property>
+      <obj_property name="ObjectShortName">REG_WR_DATA_I[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/control_unit_tb/REG_WR_DATA_VALID_I" type="array">
+      <obj_property name="ElementShortName">REG_WR_DATA_VALID_I[31:0]</obj_property>
+      <obj_property name="ObjectShortName">REG_WR_DATA_VALID_I[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/control_unit_tb/REG_N_ADDR_I" type="array">
+      <obj_property name="ElementShortName">REG_N_ADDR_I[31:0]</obj_property>
+      <obj_property name="ObjectShortName">REG_N_ADDR_I[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/control_unit_tb/REG_INIT_POL_I" type="array">
+      <obj_property name="ElementShortName">REG_INIT_POL_I[31:0]</obj_property>
+      <obj_property name="ObjectShortName">REG_INIT_POL_I[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/control_unit_tb/control_unit_i/r_set" type="logic">
+      <obj_property name="ElementShortName">r_set</obj_property>
+      <obj_property name="ObjectShortName">r_set</obj_property>
+      <obj_property name="CustomSignalColor">#F0E68C</obj_property>
+      <obj_property name="UseCustomSignalColor">true</obj_property>
+   </wvobject>
+   <wvobject fp_name="/control_unit_tb/control_unit_i/s_check_wr" type="logic">
+      <obj_property name="ElementShortName">s_check_wr</obj_property>
+      <obj_property name="ObjectShortName">s_check_wr</obj_property>
+      <obj_property name="CustomSignalColor">#F0E68C</obj_property>
+      <obj_property name="UseCustomSignalColor">true</obj_property>
+   </wvobject>
+   <wvobject fp_name="/control_unit_tb/control_unit_i/s_check_err" type="array">
+      <obj_property name="ElementShortName">s_check_err[2:0]</obj_property>
+      <obj_property name="ObjectShortName">s_check_err[2:0]</obj_property>
+      <obj_property name="CustomSignalColor">#F0E68C</obj_property>
+      <obj_property name="UseCustomSignalColor">true</obj_property>
+   </wvobject>
+   <wvobject fp_name="/control_unit_tb/REG_ERRORES_CFG_O" type="array">
+      <obj_property name="ElementShortName">REG_ERRORES_CFG_O[31:0]</obj_property>
+      <obj_property name="ObjectShortName">REG_ERRORES_CFG_O[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/control_unit_tb/REG_STATUS_01_16_O" type="array">
+      <obj_property name="ElementShortName">REG_STATUS_01_16_O[31:0]</obj_property>
+      <obj_property name="ObjectShortName">REG_STATUS_01_16_O[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/control_unit_tb/REG_STATUS_17_32_O" type="array">
+      <obj_property name="ElementShortName">REG_STATUS_17_32_O[31:0]</obj_property>
+      <obj_property name="ObjectShortName">REG_STATUS_17_32_O[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/control_unit_tb/REG_ERR_CFG_BLOQ_O" type="array">
+      <obj_property name="ElementShortName">REG_ERR_CFG_BLOQ_O[31:0]</obj_property>
+      <obj_property name="ObjectShortName">REG_ERR_CFG_BLOQ_O[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/control_unit_tb/control_unit_i/r_state" type="other">
+      <obj_property name="ElementShortName">r_state</obj_property>
+      <obj_property name="ObjectShortName">r_state</obj_property>
+      <obj_property name="CustomSignalColor">#00FFFF</obj_property>
+      <obj_property name="UseCustomSignalColor">true</obj_property>
+   </wvobject>
+   <wvobject fp_name="/control_unit_tb/PWM_TOP_I" type="array">
+      <obj_property name="ElementShortName">PWM_TOP_I[0:31]</obj_property>
+      <obj_property name="ObjectShortName">PWM_TOP_I[0:31]</obj_property>
+   </wvobject>
+   <wvobject fp_name="group217" type="group">
+      <obj_property name="label">PWM_0</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="isExpanded"></obj_property>
+      <wvobject fp_name="/control_unit_tb/PWM_TOP_SLOW_O[0].rst" type="logic">
+         <obj_property name="ElementShortName">.rst</obj_property>
+         <obj_property name="ObjectShortName">.rst</obj_property>
+      </wvobject>
+      <wvobject fp_name="/control_unit_tb/PWM_TOP_SLOW_O[0].en" type="logic">
+         <obj_property name="ElementShortName">.en</obj_property>
+         <obj_property name="ObjectShortName">.en</obj_property>
+      </wvobject>
+      <wvobject fp_name="/control_unit_tb/PWM_TOP_SLOW_O[0].en_wr" type="logic">
+         <obj_property name="ElementShortName">.en_wr</obj_property>
+         <obj_property name="ObjectShortName">.en_wr</obj_property>
+      </wvobject>
+      <wvobject fp_name="/control_unit_tb/PWM_TOP_SLOW_O[0].addr_wr" type="array">
+         <obj_property name="ElementShortName">.addr_wr[6:0]</obj_property>
+         <obj_property name="ObjectShortName">.addr_wr[6:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/control_unit_tb/PWM_TOP_SLOW_O[0].data_wr" type="array">
+         <obj_property name="ElementShortName">.data_wr[24:0]</obj_property>
+         <obj_property name="ObjectShortName">.data_wr[24:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/control_unit_tb/PWM_TOP_SLOW_O[0].n_addr" type="array">
+         <obj_property name="ElementShortName">.n_addr[7:0]</obj_property>
+         <obj_property name="ObjectShortName">.n_addr[7:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/control_unit_tb/PWM_TOP_SLOW_O[0].init_pol" type="logic">
+         <obj_property name="ElementShortName">.init_pol</obj_property>
+         <obj_property name="ObjectShortName">.init_pol</obj_property>
+      </wvobject>
+      <wvobject fp_name="/control_unit_tb/PWM_TOP_FAST_O[0].cfg_rdy" type="logic">
+         <obj_property name="ElementShortName">.cfg_rdy</obj_property>
+         <obj_property name="ObjectShortName">.cfg_rdy</obj_property>
+         <obj_property name="CustomSignalColor">#00FF7F</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject fp_name="/control_unit_tb/PWM_TOP_FAST_O[0].cfg_set" type="logic">
+         <obj_property name="ElementShortName">.cfg_set</obj_property>
+         <obj_property name="ObjectShortName">.cfg_set</obj_property>
+         <obj_property name="CustomSignalColor">#00FF7F</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject fp_name="group227" type="group">
+      <obj_property name="label">PWM_1</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="isExpanded"></obj_property>
+      <wvobject fp_name="/control_unit_tb/PWM_TOP_SLOW_O[1].rst" type="logic">
+         <obj_property name="ElementShortName">.rst</obj_property>
+         <obj_property name="ObjectShortName">.rst</obj_property>
+      </wvobject>
+      <wvobject fp_name="/control_unit_tb/PWM_TOP_SLOW_O[1].en" type="logic">
+         <obj_property name="ElementShortName">.en</obj_property>
+         <obj_property name="ObjectShortName">.en</obj_property>
+      </wvobject>
+      <wvobject fp_name="/control_unit_tb/PWM_TOP_SLOW_O[1].en_wr" type="logic">
+         <obj_property name="ElementShortName">.en_wr</obj_property>
+         <obj_property name="ObjectShortName">.en_wr</obj_property>
+      </wvobject>
+      <wvobject fp_name="/control_unit_tb/PWM_TOP_SLOW_O[1].addr_wr" type="array">
+         <obj_property name="ElementShortName">.addr_wr[6:0]</obj_property>
+         <obj_property name="ObjectShortName">.addr_wr[6:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/control_unit_tb/PWM_TOP_SLOW_O[1].data_wr" type="array">
+         <obj_property name="ElementShortName">.data_wr[24:0]</obj_property>
+         <obj_property name="ObjectShortName">.data_wr[24:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/control_unit_tb/PWM_TOP_SLOW_O[1].n_addr" type="array">
+         <obj_property name="ElementShortName">.n_addr[7:0]</obj_property>
+         <obj_property name="ObjectShortName">.n_addr[7:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/control_unit_tb/PWM_TOP_SLOW_O[1].init_pol" type="logic">
+         <obj_property name="ElementShortName">.init_pol</obj_property>
+         <obj_property name="ObjectShortName">.init_pol</obj_property>
+      </wvobject>
+      <wvobject fp_name="/control_unit_tb/PWM_TOP_FAST_O[1].cfg_rdy" type="logic">
+         <obj_property name="ElementShortName">.cfg_rdy</obj_property>
+         <obj_property name="ObjectShortName">.cfg_rdy</obj_property>
+         <obj_property name="CustomSignalColor">#00FF7F</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject fp_name="/control_unit_tb/PWM_TOP_FAST_O[1].cfg_set" type="logic">
+         <obj_property name="ElementShortName">.cfg_set</obj_property>
+         <obj_property name="ObjectShortName">.cfg_set</obj_property>
+         <obj_property name="CustomSignalColor">#00FF7F</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject fp_name="group237" type="group">
+      <obj_property name="label">PWM_2</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <wvobject fp_name="/control_unit_tb/PWM_TOP_SLOW_O[2].rst" type="logic">
+         <obj_property name="ElementShortName">.rst</obj_property>
+         <obj_property name="ObjectShortName">.rst</obj_property>
+      </wvobject>
+      <wvobject fp_name="/control_unit_tb/PWM_TOP_SLOW_O[2].en" type="logic">
+         <obj_property name="ElementShortName">.en</obj_property>
+         <obj_property name="ObjectShortName">.en</obj_property>
+      </wvobject>
+      <wvobject fp_name="/control_unit_tb/PWM_TOP_SLOW_O[2].en_wr" type="logic">
+         <obj_property name="ElementShortName">.en_wr</obj_property>
+         <obj_property name="ObjectShortName">.en_wr</obj_property>
+      </wvobject>
+      <wvobject fp_name="/control_unit_tb/PWM_TOP_SLOW_O[2].addr_wr" type="array">
+         <obj_property name="ElementShortName">.addr_wr[6:0]</obj_property>
+         <obj_property name="ObjectShortName">.addr_wr[6:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/control_unit_tb/PWM_TOP_SLOW_O[2].data_wr" type="array">
+         <obj_property name="ElementShortName">.data_wr[24:0]</obj_property>
+         <obj_property name="ObjectShortName">.data_wr[24:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/control_unit_tb/PWM_TOP_SLOW_O[2].n_addr" type="array">
+         <obj_property name="ElementShortName">.n_addr[7:0]</obj_property>
+         <obj_property name="ObjectShortName">.n_addr[7:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/control_unit_tb/PWM_TOP_SLOW_O[2].init_pol" type="logic">
+         <obj_property name="ElementShortName">.init_pol</obj_property>
+         <obj_property name="ObjectShortName">.init_pol</obj_property>
+      </wvobject>
+      <wvobject fp_name="/control_unit_tb/PWM_TOP_FAST_O[2].cfg_rdy" type="logic">
+         <obj_property name="ElementShortName">.cfg_rdy</obj_property>
+         <obj_property name="ObjectShortName">.cfg_rdy</obj_property>
+         <obj_property name="CustomSignalColor">#00FF7F</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject fp_name="/control_unit_tb/PWM_TOP_FAST_O[2].cfg_set" type="logic">
+         <obj_property name="ElementShortName">.cfg_set</obj_property>
+         <obj_property name="ObjectShortName">.cfg_set</obj_property>
+         <obj_property name="CustomSignalColor">#00FF7F</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject fp_name="group247" type="group">
+      <obj_property name="label">PWM_3</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <wvobject fp_name="/control_unit_tb/PWM_TOP_SLOW_O[3].rst" type="logic">
+         <obj_property name="ElementShortName">.rst</obj_property>
+         <obj_property name="ObjectShortName">.rst</obj_property>
+      </wvobject>
+      <wvobject fp_name="/control_unit_tb/PWM_TOP_SLOW_O[3].en" type="logic">
+         <obj_property name="ElementShortName">.en</obj_property>
+         <obj_property name="ObjectShortName">.en</obj_property>
+      </wvobject>
+      <wvobject fp_name="/control_unit_tb/PWM_TOP_SLOW_O[3].en_wr" type="logic">
+         <obj_property name="ElementShortName">.en_wr</obj_property>
+         <obj_property name="ObjectShortName">.en_wr</obj_property>
+      </wvobject>
+      <wvobject fp_name="/control_unit_tb/PWM_TOP_SLOW_O[3].addr_wr" type="array">
+         <obj_property name="ElementShortName">.addr_wr[6:0]</obj_property>
+         <obj_property name="ObjectShortName">.addr_wr[6:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/control_unit_tb/PWM_TOP_SLOW_O[3].data_wr" type="array">
+         <obj_property name="ElementShortName">.data_wr[24:0]</obj_property>
+         <obj_property name="ObjectShortName">.data_wr[24:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/control_unit_tb/PWM_TOP_SLOW_O[3].n_addr" type="array">
+         <obj_property name="ElementShortName">.n_addr[7:0]</obj_property>
+         <obj_property name="ObjectShortName">.n_addr[7:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/control_unit_tb/PWM_TOP_SLOW_O[3].init_pol" type="logic">
+         <obj_property name="ElementShortName">.init_pol</obj_property>
+         <obj_property name="ObjectShortName">.init_pol</obj_property>
+      </wvobject>
+      <wvobject fp_name="/control_unit_tb/PWM_TOP_FAST_O[3].cfg_rdy" type="logic">
+         <obj_property name="ElementShortName">.cfg_rdy</obj_property>
+         <obj_property name="ObjectShortName">.cfg_rdy</obj_property>
+         <obj_property name="CustomSignalColor">#00FF7F</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject fp_name="/control_unit_tb/PWM_TOP_FAST_O[3].cfg_set" type="logic">
+         <obj_property name="ElementShortName">.cfg_set</obj_property>
+         <obj_property name="ObjectShortName">.cfg_set</obj_property>
+         <obj_property name="CustomSignalColor">#00FF7F</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+   </wvobject>
+</wave_config>
